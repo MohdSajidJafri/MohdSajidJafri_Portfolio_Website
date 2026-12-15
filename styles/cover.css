@@ -1,0 +1,62 @@
+.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - env(safe-area-inset-top)) }
+.poster { display: grid; grid-template-columns: 53% 47%; flex: 1; align-items: center; padding-block: clamp(2.5rem, 5vh, 5rem); position: relative }
+.identity { position: relative; z-index: 1; pointer-events: none; padding-left: .25vw }
+.identity > * { pointer-events: auto; width: fit-content }
+.identity h1 {
+  font-size: clamp(4.25rem, min(9.3vw, 16svh), 10.1rem); font-weight: 570;
+  line-height: .94; letter-spacing: -.067em; margin-left: -.053em; text-wrap: nowrap;
+}
+.identity h1 [aria-hidden] { color: var(--accent) }
+.profession { display: flex; align-items: center; gap: .54em; font-size: clamp(1.26rem,1.82vw,2.06rem); margin-top: clamp(1.6rem, 2.65vw, 3rem); font-weight: 590; letter-spacing: -.036em }
+.stripes { width: 1.16em; height: auto; color: var(--accent); flex: none }
+.intro { max-width: min(23em, 92%); color: var(--muted); margin-top: .5em; font-size: clamp(1.06rem, 1.45vw, 1.48rem); line-height: 1.45 }
+.explore { display: flex; gap: .85em; margin-top: clamp(1.7rem, 4.8vh, 3.6rem); font-size: clamp(1rem,1.18vw,1.28rem) }
+.explore span { display: grid; place-items: center; width: 2.9em; height: 2.9em; color: white; background: var(--accent); border-radius: 50%; transition: background var(--fast), scale var(--fast) }
+.explore .arrow { width: 1.45em; height: 1.45em }
+.explore:hover span { background: var(--deep); scale: 1.07 }
+.sculpture { justify-self: center; width: min(115%, 76svh, 51rem); position: relative; margin-block: -2.2rem -1.6rem }
+.model { aspect-ratio: 1; position: relative; isolation: isolate }
+.model img,.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none }
+.model canvas { opacity: 0; pointer-events: none }
+.model canvas[data-active=true] { pointer-events: auto; cursor: grab; touch-action: pan-y pinch-zoom }
+.model canvas:active { cursor: grabbing }
+.model::before { content: ""; position: absolute; inset: 91% 17% -1%; background: radial-gradient(ellipse, #14163426, transparent 68%); z-index: -1; transform: rotate(-4deg) }
+.turner { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: .875rem; color: var(--muted); gap: .2rem }
+.turner button { min-width: 44px; min-height: 44px; display: grid; place-items: center }
+.turner button:hover { color: var(--accent) }
+.turn-right svg { transform: scaleX(-1) }
+.turner .reset { display: flex; gap: .9rem; font-weight: 550; padding-right: .5rem }
+.reset::before { content: ""; height: 1rem; border-left: 1px solid var(--line) }
+.reset:hover { text-decoration: underline; text-underline-offset: .22em }
+.imprint { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-block: clamp(.75rem,1.3vw,1.5rem); font-size: clamp(.93rem, 1.12vw, 1.16rem) }
+.imprint > div { display: flex; align-items: center; gap: .6em }
+.imprint > div:last-child { gap: 2em }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); border-left: 1px solid var(--line); padding-left: 1em; margin-left: .35em }
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .hero { min-height: auto }
+  .poster { padding-block: 12vw }
+  .sculpture { width: 119% }
+}
+@media (max-width: 760px) {
+  .hero { min-height: 0 }
+  .poster { grid-template-columns: 100%; padding: clamp(2.4rem, 9vw, 4rem) 0 1.25rem }
+  .identity { padding: 0 }
+  .identity h1 { font-size: clamp(3.4rem, 17vw, 7.2rem); line-height: .95 }
+  .profession { margin-top: 1.35rem }
+  .intro { max-width: 24em; margin-top: .35rem }
+  .explore { margin-top: 1.25rem }
+  .sculpture { width: min(100%, 26rem); margin: -.3rem auto 0 }
+  .imprint { font-size: .875rem; flex-wrap: wrap; column-gap: 1.5rem }
+  .imprint > div:last-child { gap: 1.4em }
+}
+@media (max-width: 530px) {
+  .imprint { display: grid; gap: .2rem }
+  .imprint > div { min-height: 2rem }
+}
+@media (min-width: 761px) and (min-aspect-ratio: 2/1) {
+  .sculpture { width: min(110%, max(25rem, 80svh)) }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .identity { animation: settle .68s var(--ease) }
+  @keyframes settle { from { transform: translateX(-1.2rem); opacity: .68 } }
+}

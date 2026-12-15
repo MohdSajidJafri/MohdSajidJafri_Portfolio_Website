@@ -1,0 +1,29 @@
+{
+  "name": "sajid-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "art": "node scripts/render-art.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5",
+    "next": "^16",
+    "pdfjs-dist": "5.4.296",
+    "react": "^19.2",
+    "react-dom": "^19.2",
+    "react-pdf": "10.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "sharp": "^0.34",
+    "typescript": "^5.9"
+  }
+}

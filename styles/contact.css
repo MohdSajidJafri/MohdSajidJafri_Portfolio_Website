@@ -1,0 +1,24 @@
+#contact { background: var(--accent); color: white; --line: #8295ff; --focus: #ffdf95; padding-bottom: env(safe-area-inset-bottom) }
+.closing { padding: var(--space) 0; position: relative; isolation: isolate }
+.signature { position: absolute; z-index: -1; width: 44%; right: -2%; top: 50%; transform: translateY(-50%); color: #aabaff; pointer-events: none }
+.closing h2 { font-size: clamp(4.1rem,10vw,11rem); letter-spacing: -.067em; line-height: .95; margin-left: -.04em }
+.reach { display: flex; position: relative; align-items: center; gap: 1rem; margin-top: 1.5rem }
+.reach a { font-size: clamp(1.15rem, 2.65vw, 3rem); letter-spacing: -.04em; border-bottom: 1px solid var(--line); padding-bottom: .08em; overflow-wrap: anywhere }
+.reach a:hover { border-color: white }
+.copy { display: grid; place-items: center; width: 2.5em; height: 2.5em; min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--line); transition: background var(--fast),color var(--fast) }
+.copy:hover { color: var(--accent); background: white }
+.feedback { position: absolute; top: calc(100% + .55rem); font-size: var(--small) }
+.social,.colophon { display: flex; align-items: center; gap: .2rem 2rem; flex-wrap: wrap; padding-block: 1.25rem; font-size: .95em }
+#contact .ink-link:hover { color: white }
+.colophon { border-top: 1px solid var(--line); font-size: var(--small); gap: 1rem }
+.colophon .mark { width: 4rem; --accent: white }
+.colophon a { margin-left: auto }
+@media (max-width: 700px) {
+  .closing { padding: 0 0 4rem }
+  .signature { width: min(80%,20rem); position: static; transform: none; margin: auto; padding-top: 1.6rem }
+  .closing h2 { font-size: 17vw }
+  .reach { gap: .6rem; margin-top: .9rem }
+  .reach a { font-size: 5.65vw }
+  .social { gap: .25rem 1.15rem }
+  .colophon .mark { display: none }
+}

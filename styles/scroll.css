@@ -1,0 +1,190 @@
+/* The page is always the scroll surface. Zero-valued poses are the
+   original poster, including when scripting or motion is unavailable. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero { --fold: 0 }
+  .identity .given, .identity .family { display: inline-block }
+  .identity .given {
+    transform-origin: left bottom;
+    transform: translateY(calc(-14% * var(--fold))) scale(calc(1 - .1 * var(--fold)));
+  }
+  .identity .family {
+    transform: translateX(calc(26% * var(--fold)));
+  }
+  .hero .stripes {
+    transform-origin: left;
+    transform: scaleX(calc(1 - .46 * var(--fold)));
+  }
+  .hero .model {
+    transform-origin: 50% 74%;
+    transform: translateY(calc(9% * var(--fold))) scale(calc(1 - .27 * var(--fold)));
+  }
+  .hero .model::before {
+    transform: rotate(-4deg) scaleX(calc(1 + var(--fold) * .4));
+  }
+  #selected { --gather: 0; overflow: clip; padding-bottom: .09em }
+  #selected span {
+    display: inline-block;
+    transform: translateX(calc(.85em * var(--gather)));
+  }
+  @media (max-width: 760px) {
+    .hero .model { transform: translateY(calc(4% * var(--fold))) scale(calc(1 - .15 * var(--fold))) }
+    #selected span { transform: translateX(calc(.28em * var(--gather))) }
+  }
+
+  /* Each spread owns its own short track. The next link never slides
+     over a pinned link. With top:auto the same markup flows normally. */
+  .work-scene {
+    --opening: 0;
+    --settling: 0;
+    --release: 0;
+    --sequence: 1;
+  }
+  @media (min-width: 960px) and (min-height: 680px) and (scripting: enabled) {
+    .work .work-scene { --separation: var(--space) }
+    .work-scene::after {
+      display: block;
+      content: "";
+      height: min(22svh, 16vw, 15rem);
+      pointer-events: none;
+    }
+    .work-scene .feature { position: sticky; top: var(--rest, auto) }
+  }
+  .work-scene .feature { --edge: 1 }
+  .work-scene .reverse { --edge: -1 }
+  .work-scene .feature:focus-within {
+    --opening: 0;
+    --settling: 0;
+    --release: 0;
+    --sequence: 1;
+  }
+
+  /* The seven vertical edits start stacked. A travelling highlight
+     picks out one after the other as the edit opens across the plate. */
+  .work-scene .pipeline .plane:nth-child(1) { --frame: 0 }
+  .work-scene .pipeline .plane:nth-child(2) { --frame: 1 }
+  .work-scene .pipeline .plane:nth-child(3) { --frame: 2 }
+  .work-scene .pipeline .plane:nth-child(4) { --frame: 3 }
+  .work-scene .pipeline .plane:nth-child(5) { --frame: 4 }
+  .work-scene .pipeline .plane:nth-child(6) { --frame: 5 }
+  .work-scene .pipeline .plane:nth-child(7) { --frame: 6 }
+  .work-scene .pipeline .plane {
+    --distance: calc(var(--frame) + 1 - 8 * var(--sequence));
+    --pulse: max(0, 1 - max(var(--distance), -1 * var(--distance)));
+    --stack: calc((3 - var(--frame)) * (1 - var(--sequence)));
+    translate: calc(72px * var(--stack)) calc(-15px * var(--stack) - 34px * var(--pulse));
+  }
+  .work-scene .pipeline .plane rect {
+    fill: color-mix(in srgb, #0b1487, #688aff calc(100% * var(--pulse)));
+  }
+  .work-scene .print {
+    transform-origin: center;
+    transform: scaleX(calc(1 - .44 * var(--opening))) scale(calc(1 - .06 * var(--release)));
+  }
+  .work-scene .print .plate {
+    transform: scaleX(calc(1 / (1 - .44 * var(--opening))));
+  }
+
+  /* A pair of blue leaves leads each photograph out from the text edge.
+     The mask is gone before the spread settles. The pixels never stretch. */
+  .work-scene .showcase {
+    transform-origin: right center;
+    transform: scale(calc(1 - .115 * var(--settling) - .055 * var(--release)));
+  }
+  .work-scene .reverse .showcase { transform-origin: left center }
+  .work-scene .device-shot {
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    --upper: calc(91% * var(--opening));
+    --lower: calc(108% * var(--opening));
+  }
+  .work-scene .device-shot::before,
+  .work-scene .device-shot::after {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--accent); --lead: calc(18% * var(--opening));
+  }
+  .work-scene .device-shot::after {
+    background: #b5c3ff; --lead: calc(8% * var(--opening));
+  }
+  .work-scene .device-shot img,
+  .work-scene .device-shot::before,
+  .work-scene .device-shot::after {
+    clip-path: polygon(calc(var(--upper) - var(--lead, 0%)) 0, 100% 0, 100% 100%, calc(var(--lower) - var(--lead, 0%)) 100%);
+  }
+  .work-scene .reverse .device-shot img,
+  .work-scene .reverse .device-shot::before,
+  .work-scene .reverse .device-shot::after {
+    clip-path: polygon(0 0, calc(100% - var(--lower) + var(--lead, 0%)) 0, calc(100% - var(--upper) + var(--lead, 0%)) 100%, 0 100%);
+  }
+  .work-scene .meta {
+    position: relative;
+  }
+  .work-scene .meta::after {
+    content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(var(--sequence));
+    opacity: calc(1 - var(--release));
+  }
+  .work-scene .reverse .meta::after { transform-origin: right }
+  /* Keep the title link's containing block at the article for the
+     full-spread hit area. Only its sibling text changes depth. */
+  .work-scene .description a::after { z-index: 1 }
+  .work-scene .description > p:not(.meta), .work-scene .outcomes {
+    transform: translateY(calc(.64rem * var(--settling) - .42rem * var(--release)));
+  }
+  .work-scene .case-link {
+    transform: translate(calc(1.3rem * var(--edge) * var(--settling)), calc(.9rem * var(--settling)));
+  }
+  @media (max-width: 900px) {
+    .work-scene .showcase { transform: scale(calc(1 - .06 * var(--settling))) }
+    .work-scene .description > p:not(.meta), .work-scene .outcomes, .work-scene .case-link { transform: none }
+    .work-scene .meta::after { display: none }
+  }
+
+  /* The blue leading edges of the project reveals return in the clear
+     space below the skills list, then flatten into the contact field. */
+  #contact { position: relative; --resolve: 1 }
+  #contact::before, #contact::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    height: calc(.62 * var(--space));
+    transform-origin: bottom;
+    background: var(--accent);
+    clip-path: polygon(0 96%, 100% 0, 100% 100%, 0 100%);
+    transform: scaleY(calc(1 - var(--resolve)));
+  }
+  #contact::after {
+    clip-path: polygon(0 0, 100% 96%, 100% 100%, 0 100%);
+    opacity: .42;
+    transform: scaleY(calc(.64 * (1 - var(--resolve))));
+  }
+  .closing .signature {
+    --fan: clamp(0, (var(--resolve) - .13) / .87, 1);
+  }
+  .closing .signature path {
+    /* A single pen stroke separates into the same 48 sheets that made
+       the opening model. At rest this matches the SVG transforms. */
+    --index: calc(23.5 + (var(--leaf) - 23.5) * var(--fan));
+    --draw: clamp(0, (var(--resolve) - .27 * var(--lag)) / .72, 1);
+    transform-origin: 155px 215px;
+    transform: translate(calc(2.5px * var(--index)), calc(-.95px * var(--index)))
+      rotate(calc(.54deg * var(--index) - 14deg));
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+  }
+  .closing h2 {
+    transform-origin: left bottom;
+    transform: scale(calc(.86 + var(--resolve) * .14));
+  }
+  .closing h2 span {
+    display: inline-block;
+    transform: translateX(calc(.34em * (1 - var(--resolve))));
+  }
+  @media (max-width: 700px) {
+    .closing h2 { transform: none }
+    .closing h2 span { transform: translateX(calc(.12em * (1 - var(--resolve)))) }
+    #contact::before, #contact::after { height: 2rem }
+  }
+}

@@ -1,0 +1,27 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+.codex/
+.agents/
+.DS_Store
+Thumbs.db
+*.pdf
+!public/resume/public-cv.pdf
+
+# Local briefs and session history
+/PRODUCT.md
+/docs/MASTER_BRIEF.md
+/docs/PROJECT_STATE.md
+/docs/RESUME_PROMPT.md
