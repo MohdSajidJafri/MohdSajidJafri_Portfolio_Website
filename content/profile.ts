@@ -20,10 +20,10 @@ export const profile = {
   },
   resume: process.env.PUBLIC_RESUME !== "false" && existsSync(join(process.cwd(), "public", cv)) ? cv : null,
   portrait: null as Picture | null,
-  intro: "I build AI-powered applications and real-time systems, from automated video publishing to student networks.",
+  intro: "Good software makes complex work feel simple while keeping people in control.",
   about: [
-    "I like working on the part of a problem where the details start to matter. Which students should a search turn up? How do you keep captions in step with a voiceover? What happens if you clean up a message before a classifier reads it?",
-    "That curiosity takes me across the stack, from the way I store data to the way someone reads a chart. I also work through programming problems in competition and have led two years of events with the Code Club.",
+    "As a full-stack developer, I think about where complexity belongs. A shortcut in the code can mean an extra step for every user. A small change to how a system organizes information can make an entire screen unnecessary.",
+    "I bring the same care to the experience of maintaining software. Someone returning to the code months later should be able to understand why a decision was made and what would change if they revisited it.",
   ],
 };
 

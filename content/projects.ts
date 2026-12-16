@@ -46,7 +46,7 @@ const entries: Project[] = [
     summary: "A workflow scheduled twice daily that cuts footage into scenes, writes and voices a script, then publishes captioned Reels.",
     description: "Turning a clip into a short video involves several handoffs. An edit needs a script, the script needs a voice, and the final cut needs captions that follow the speaker. I built a Python workflow that carries the video through each step and on to two publishing platforms.",
     technologies: ["Python", "Groq LLM", "Edge TTS", "Cloudinary", "Meta Graph API", "GitHub Actions"],
-    links: [{ label: "View repository", href: "https://github.com/MohdSajidJafri/Instagram-Facebook" }],
+    links: [{ label: "View repository", href: "https://github.com/MohdSajidJafri/OnlyFails" }],
     featured: true, order: 1, status: "published", visual: "pipeline",
     process: [
       { title: "Source clips", detail: "Python downloads video clips as the starting material for the edit." },
