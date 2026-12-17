@@ -98,12 +98,12 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
       scene.hold = room >= 48 ? Math.max(0,scene.track.offsetHeight - scene.height) : 0;
       scene.rest = bar + Math.max(0,room*.48);
     }
-    // The figure stays in normal flow. Only its inner planes move, so an
-    // expanded setup disclosure can change its position without feedback.
+    // Measure the still frame, so transforming the points and the boundary
+    // never changes the scroll distance, even with the setup expanded.
     for (const diagram of diagrams) {
       const height = diagram.figure.offsetHeight;
-      diagram.start = top(diagram.figure) - screen + .03*available;
-      diagram.travel = Math.max(1,.76*height,Math.min(.91*available,.49*available + .54*height));
+      diagram.start = top(diagram.figure) - screen + Math.min(.23*available,.32*height);
+      diagram.travel = Math.max(1,.61*height,Math.min(.71*available,.39*available + .4*height));
     }
 
     // All measurements precede any style writes.
@@ -149,10 +149,14 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
       const p = Math.min(1, Math.max(0,(y-diagram.start)/diagram.travel));
       if (diagram.progress === p) continue;
       diagram.progress = p;
-      set(diagram.figure,"--source",ease(p/.36));
-      set(diagram.figure,"--split",ease((p-.12)/.38));
-      set(diagram.figure,"--encode",ease((p-.34)/.36));
-      set(diagram.figure,"--merge",ease((p-.56)/.39));
+      const unfold = ease((p-.26)/.49);
+      set(diagram.figure,"--scatter",ease(p/.58));
+      set(diagram.figure,"--unfold",unfold);
+      set(diagram.figure,"--scan",ease((p-.53)/.45));
+      if (mode === "enhanced") {
+        set(diagram.figure,"--drift",1-ease(p));
+        set(diagram.figure,"--lift-plane",4*unfold*(1-unfold));
+      }
     }
     set(contact,"--resolve",ease((y+screen-contactTop)/endDistance));
     dirty=false;
@@ -165,7 +169,7 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
     contact.style.removeProperty("--resolve");
     for (const diagram of diagrams) {
       diagram.progress = -1;
-      for (const key of ["--source","--split","--encode","--merge"]) {
+      for (const key of ["--scatter","--unfold","--scan","--drift","--lift-plane"]) {
         diagram.figure.style.removeProperty(key);
       }
     }
@@ -181,6 +185,7 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
     mode = next;
     main.dataset.quality = mode;
     if (mode === "still") clear();
+    else for (const diagram of diagrams) diagram.progress = -1;
     resize();
   }
   function visibility() {

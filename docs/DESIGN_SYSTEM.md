@@ -21,7 +21,9 @@ Navigation stays exposed in two rows on small screens. Short landscape layouts r
 ### Experience
 Keep ExcelR and AMU in the same dark editorial spread. Each entry opens with an ultramarine mark, employer, optional location and dates above a larger role title. ExcelR’s three responsibilities use ruled columns on desktop, label-and-description rows on tablets and stacked text on phones.
 
-The AMU comparison follows native scrolling. Three layers open above the corpus count. Raw and preprocessed text each branch into TF-IDF and BERT, creating four paths to the classifier. Each row moves by a fraction of the connector height. The SVGs stretch between those offsets to keep both ends attached. ScrollStory measures the stationary figure alongside the other sections. The metric controls stay in place. Balanced mode reduces depth, and static layouts show the complete diagram. Precision and Recall explain the measures without implying results.
+The AMU illustration shows how a support vector classifier separates messages. Position relative to the blue plane shows the prediction. Filled points represent spam and hollow points represent other messages. Precision highlights flagged messages and rings false alarms. Recall highlights actual spam and rings missed messages. Keep the illustration label visible. The points are hypothetical. The actual corpus size and four input and representation combinations appear in Experimental setup.
+
+As the figure enters the viewport, the messages separate at three depths. The plane opens between them and a sweep across the grid brings the selected errors into focus. The sequence reverses with native scrolling. ScrollStory measures the stationary figure and leaves the controls in place. Balanced mode moves six groups together. Static and reduced-motion layouts start with the complete illustration.
 
 ### Home sequence
 The opening mechanism, film sequence and closing signature share a rhythm of individual parts coming together.

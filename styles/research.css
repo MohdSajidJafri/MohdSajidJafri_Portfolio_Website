@@ -1,0 +1,153 @@
+.method {
+  grid-column: 7 / -1;
+  width: 100%;
+  max-width: 40rem;
+  justify-self: center;
+  font-size: clamp(.95rem,1.15vw,1.18rem);
+  --point: #b4c8ff;
+  --error-ring: #ffca79;
+}
+.method figcaption {
+  display: flex; align-items: baseline; justify-content: space-between;
+  flex-wrap: wrap; gap: .15rem .75rem;
+}
+.method figcaption strong { font-size: 1.15em; font-weight: 580; letter-spacing: -.03em }
+.method figcaption span, .plot-key { font-size: var(--small); color: var(--muted) }
+.experiment-plot { position: relative; margin-block: 1.1em }
+.decision-space { width: 100%; height: auto; aspect-ratio: 3 / 2; overflow: visible }
+.predicted-label {
+  position: absolute; left: 4%; top: 10%; color: var(--paper);
+  line-height: 1.2; font-weight: 540; font-size: var(--small);
+}
+.predicted-label::after {
+  content: ""; display: block; width: 1.8em; border-top: 1px solid var(--thread); margin-top: .55em;
+}
+.predicted-label.negative { inset: auto 4% 10% auto }
+.predicted-label.negative::after { margin-left: auto }
+
+/* The projected sheet separates the model's prediction from the true
+   message class. Only the emphasis changes when a metric is selected. */
+.plane-scan { opacity: 0 }
+.method .sample { transition: opacity .32s ease }
+.sample.spam { fill: var(--point) }
+.sample.clean { stroke: var(--paper); stroke-width: 2.3 }
+.sample .exception {
+  fill: none; stroke: var(--error-ring); stroke-width: 2.4;
+  opacity: 0; transform: scale(.45);
+  transition: transform var(--pace) var(--ease), opacity var(--fast);
+}
+.plot-key {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: .4em 1.35em;
+  padding: 0; list-style: none; line-height: 1.4;
+}
+.plot-key li { display: flex; align-items: center; gap: .5em }
+.plot-key li::before {
+  content: ""; box-sizing: border-box; width: .72em; height: .72em; flex: none;
+  border-radius: 50%; border: 1.5px solid var(--paper);
+}
+.plot-key li:first-child::before { background: var(--point); border-color: var(--point) }
+.plot-key li:nth-child(3)::before {
+  border: 1px solid var(--thread); border-radius: 0; background: var(--accent);
+  width: 1em; height: .57em; transform: skew(24deg,-13deg);
+}
+.plot-key :is(.false-alarm,.missed-spam) { display: none }
+.plot-key :is(.false-alarm,.missed-spam)::before { border-color: var(--error-ring); width: .92em; height: .92em }
+.method:has(input[value="Precision"]:checked) .predicted-clean .sample,
+.method:has(input[value="Recall"]:checked) .sample.clean { opacity: .41 }
+.method:has(input[value="Precision"]:checked) .predicted-spam .exception,
+.method:has(input[value="Recall"]:checked) .predicted-clean .exception { opacity: 1; transform: scale(1) }
+.method:has(input[value="Precision"]:checked) .false-alarm,
+.method:has(input[value="Recall"]:checked) .missed-spam { display: flex }
+
+.metrics { margin: 1.35rem 0 0; padding: 0; border: 0; min-width: 0; text-align: center }
+.metric-picker { display: grid; grid-template-columns: 1fr 1fr; position: relative }
+.metric-picker label { display: contents }
+.plot-description, .metrics legend, .metrics input {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  padding: 0; margin: 0; clip-path: inset(50%); white-space: nowrap;
+}
+.metrics input + span {
+  grid-row: 1; display: grid; place-items: center; position: relative;
+  min-height: 46px; padding: .6em .25em; border-bottom: 1px solid var(--line);
+  font-weight: 560; cursor: pointer; color: var(--muted);
+  transition: color var(--fast), background-color var(--fast);
+}
+.metrics input + span::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--thread);
+  transform: scaleX(0); transform-origin: right; transition: transform var(--pace) var(--ease);
+}
+.metrics label + label input + span::after { transform-origin: left }
+.metrics input:checked + span::after { transform: scaleX(1) }
+.metrics input:checked + span, .metrics input + span:hover { color: white; background-color: #a7baff0d }
+.metrics input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; z-index: 1 }
+.metrics .definition {
+  grid-area: 2 / 1 / 3 / -1; visibility: hidden;
+  max-width: 38ch; margin: 1em auto 0; text-wrap: balance; color: #d5dbea;
+}
+.metrics input:checked ~ .definition { visibility: visible }
+
+.experiment-matrix {
+  border-collapse: collapse; table-layout: fixed; width: 100%; margin-top: 1.25rem;
+  font-size: var(--small); text-align: center;
+}
+.experiment-matrix caption { text-align: left; color: var(--muted); margin-bottom: .5rem }
+.experiment-matrix th, .experiment-matrix td { padding: .65em 0; border-bottom: 1px solid var(--line) }
+.experiment-matrix th { font-weight: 540 }
+.experiment-matrix th:first-child { text-align: left; width: 44% }
+.experiment-matrix td { color: var(--thread) }
+
+/* No scroll state is required to read the figure. Animated groups share
+   a local origin at the centre of the plot, in SVG user coordinates. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .decision-plane {
+    transform: scale(calc(.18 + .82 * var(--unfold,1)),calc(.015 + .985 * var(--unfold,1)));
+    opacity: clamp(0, 8 * var(--unfold,1), 1);
+  }
+  .plane-outline { stroke-dasharray: 1 1; stroke-dashoffset: calc(1 - var(--unfold,1)) }
+  .plane-scan {
+    transform: translateX(calc(-210px + 480px * var(--scan,1)));
+    opacity: clamp(0,min(10 * var(--scan,1), 8 * (1 - var(--scan,1))),1);
+  }
+  /* Pulse each selected ring as the scan passes its column on the sheet. */
+  .method .exception {
+    --distance: calc((var(--scan,1) - var(--pass)) * 9);
+    scale: calc(1 + .45 * max(0, min(1 + var(--distance), 1 - var(--distance))));
+  }
+  .cloud-slice {
+    /* The nearest points leave their rows first. All depths share endpoints. */
+    --remaining: calc((1 - var(--scatter,1)) * (1 - .55 * var(--z) * var(--scatter,1)));
+  }
+  main[data-quality="enhanced"] .decision-camera {
+    transform: rotate(calc(10deg * var(--drift,0)))
+      scale(calc(1 - .09 * var(--drift,0) + .04 * var(--lift-plane,0)));
+  }
+  main[data-quality="enhanced"] .cloud-slice {
+    transform: translateX(calc(19px * var(--z) * var(--drift,0)));
+  }
+  main[data-quality="enhanced"] .method .sample {
+    transform: translate(calc(var(--dx) * var(--remaining)),calc(var(--dy) * var(--remaining)));
+  }
+  /* On touch and lower-power devices only the six depth groups move. */
+  main[data-quality="balanced"] .cloud-slice {
+    transform: translateX(calc(11px * var(--z) * var(--remaining)))
+      scale(calc(1 - .22 * var(--remaining)),calc(1 - .58 * var(--remaining)));
+  }
+}
+@media (max-width: 800px) {
+  .method { margin: 2.75rem auto 0 }
+}
+@media (max-width: 1100px) and (min-width: 801px), (max-width: 540px) {
+  .plot-key { display: grid; grid-template-columns: auto auto; column-gap: 1.2em }
+  .predicted-label { top: 5%; left: 2% }
+  .predicted-label.negative { right: 2%; bottom: 5% }
+}
+@media (max-width: 540px) {
+  .method { margin-top: 2.25rem; font-size: .94rem }
+  .method figcaption { flex-direction: column }
+}
+@media (forced-colors: active) {
+  .decision-space, .plot-key li::before { forced-color-adjust: none }
+  .decision-space { background: #14171f }
+  .predicted-label { color: #fff; forced-color-adjust: none }
+  .metrics input:checked + span { border-bottom: 3px solid Highlight }
+}

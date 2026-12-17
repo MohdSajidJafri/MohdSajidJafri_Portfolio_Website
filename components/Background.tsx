@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ResumeLinks } from "./ResumeLinks";
-import { ResearchDiagram } from "./ResearchDiagram";
+import { ExperimentMatrix, ResearchDiagram } from "./ResearchDiagram";
 import { achievements, capabilities, distinctions, education, experience, leadership, profile } from "@/content/profile";
 import { Arrow, Stripes } from "./Marks";
 import "@/styles/background.css";
@@ -36,6 +36,7 @@ export function Experience() {
             <p>{job.overview}</p>
             <details>
               <summary>Experimental setup</summary>
+              <ExperimentMatrix method={job.method}/>
               <p>{job.details}</p>
               <p>{job.explanation}</p>
             </details>

@@ -36,50 +36,6 @@
 :where(.study,.record) details[open] summary:after { rotate: 225deg }
 :where(.study,.record) summary:hover { color: var(--accent) }
 .research summary:hover { color: #b3c5ff }
-.method {
-  grid-column: 7 / -1; width: 100%; max-width: 40rem; justify-self: center;
-  min-width: 0; text-align: center; font-size: clamp(.95rem,1.15vw,1.18rem);
-  --channel: clamp(2.15rem,3.2vw,3.4rem);
-}
-.method figcaption, .classifier {
-  display: flex; align-items: center; justify-content: center; gap: .65em; font-weight: 580;
-}
-.method figcaption { flex-direction: column; gap: .4rem; font-size: 1.25em; letter-spacing: -.03em; padding-bottom: .55em }
-.corpus { width: clamp(6.3rem,8.4vw,9.5rem); height: auto }
-.top-sheet { color: #3555fa }
-.mid-sheet { color: #1f399e }
-.back-sheet { color: #1a2861 }
-.strands { width: 100%; height: var(--channel); fill: none; transform-origin: center top }
-.strands .thread { stroke: #63749e; stroke-width: .85; opacity: .67 }
-.strands .trace { stroke: var(--thread); stroke-width: 1.45 }
-.strands .signal-tip { display: none }
-.input-pair, .input-pair ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
-.input-pair > div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere }
-.input-pair strong {
-  display: grid; place-items: center; flex: 1; margin-inline: 3%; padding: .55em .2em;
-  font-weight: 560; border-block: 1px solid #536182; background: #1e2639; overflow-wrap: anywhere;
-}
-.input-pair ul { list-style: none; padding: .55em 0; font-weight: 600; color: #cad6ff }
-.classifier {
-  background: var(--accent); color: white; margin-inline: auto; width: fit-content;
-  min-width: 44%; max-width: 100%; padding: .82em 1.4em; transform-origin: center top;
-}
-.classifier svg { flex: none }
-.metrics { min-width: 0; max-width: 32rem; margin: 1.8rem auto 0; border: none; padding: 0; text-align: center }
-.metrics legend { color: var(--muted); padding: 0; margin: auto; font-size: var(--small) }
-.metric-picker { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: .4rem; position: relative }
-.metrics label { display: contents }
-.metrics input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%) }
-.metrics input + span {
-  grid-row: 1; display: flex; align-items: center; justify-content: center; min-height: 44px;
-  cursor: pointer; color: var(--muted); font-weight: 560; border-bottom: 2px solid var(--line);
-  transition: color var(--fast), border-color var(--fast);
-}
-.metrics input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px }
-.metrics input:checked + span, .metrics input + span:hover { color: white; border-color: var(--thread) }
-.metrics input:checked + span { background: #9ab0ff12 }
-.metrics .definition { grid-area: 2 / 1 / 3 / -1; visibility: hidden; color: #d4d9e5; margin: .9rem auto 0; max-width: 38ch; text-wrap: balance }
-.metrics input:checked ~ .definition { visibility: visible }
 .biography { margin-bottom: var(--space) }
 .biography > div:first-child { grid-column: 1 / 6 }
 .biography img { margin-top: var(--gap) }
@@ -159,7 +115,6 @@
   .internship-work > div + div { margin-top: 1.25rem }
   .internship-work > div + div::before { content: none }
   .internship-work dd { margin-top: 0; max-width: 52ch }
-  .method { max-width: 32rem; margin: 2.75rem auto 0 }
   .education p, .leadership ul { line-height: 1.5 }
   .biography h2 { margin-bottom: 2rem }
   .biography img { width: 70%; margin-bottom: 1.5rem }
@@ -176,9 +131,6 @@
   .research { --inset: 1.45rem }
   .internship-work > div { display: block }
   .internship-work dd { margin-top: .28rem }
-  .method { --channel: 2rem; margin-top: 2.25rem; font-size: .91rem }
-  .corpus { width: 5.75rem }
-  .classifier { padding-inline: .8em }
   .record > h3,.leadership h3,.toolkit h3 { font-size: clamp(1.65rem,7.7vw,2.25rem); line-height: 1.09 }
   .record dl > div { padding-block: 1.15rem }
   .record details dd { margin-top: .35rem }
@@ -188,5 +140,4 @@
   .toolkit dd { margin-top: .85rem }
   .skill-list { gap: .95rem 1.25rem }
   .skill-list + .ink-link { margin-top: .8rem }
-  .input-pair strong { margin-inline: .2rem; letter-spacing: -.025em }
 }
