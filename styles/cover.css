@@ -7,32 +7,35 @@
 }
 .poster {
   flex: 1; display: grid; grid-template-columns: 53% 47%; align-items: center;
-  padding-block: clamp(2rem,5svh,5rem);
+  padding-block: clamp(1.5rem,4svh,4rem);
 }
 .identity { position: relative; z-index: 1; min-width: 0; padding-left: .25vw }
 .identity > * { width: fit-content }
 .identity h1 {
   font-size: clamp(3.1rem, 9.2vw, 10rem);
-  font-size: clamp(3.1rem, min(9.2vw, 15svh), 10rem);
+  font-size: clamp(3.1rem, min(9.2vw, 13.5svh), 10rem);
   font-weight: 570; line-height: .95; letter-spacing: -.067em; margin-left: -.053em;
   text-wrap: initial; max-width: 100%;
 }
 .identity .given,.identity .family { display: inline-block; max-width: 100%; transform-origin: left center }
 .identity h1 [aria-hidden] { color: var(--accent) }
-.profession { display: flex; align-items: center; gap: .54em; font-size: clamp(1.26rem,1.82vw,2.06rem); margin-top: clamp(1.45rem, 2.5vw, 3rem); font-weight: 590; letter-spacing: -.036em }
+.profession { display: flex; align-items: center; gap: .54em; font-size: clamp(1.2rem,1.68vw,1.85rem); margin-top: clamp(1rem, 2.7svh, 2rem); font-weight: 590; letter-spacing: -.036em }
 .stripes { width: 1.16em; height: auto; color: var(--accent); flex: none }
-.intro { max-width: min(22em, 92%); color: var(--muted); margin-top: .5em; font-size: clamp(1.06rem, 1.45vw, 1.48rem); line-height: 1.45 }
-.explore { display: flex; gap: .85em; margin-top: 1.8rem; margin-top: clamp(1.35rem, 4.5svh, 3.6rem); font-size: clamp(1rem,1.18vw,1.28rem) }
+.thesis { margin-top: clamp(1.15rem, 3.2svh, 2.5rem); max-width: 94% }
+.headline { font-size: clamp(1.5rem,2.55vw,2.8rem); line-height: 1.08; letter-spacing: -.044em; font-weight: 560; text-wrap: balance; max-width: 10em }
+.intro { color: var(--muted); margin-top: .55em; font-size: clamp(1rem, 1.26vw, 1.32rem); line-height: 1.4; text-wrap: balance; max-width: 21em }
+.explore { display: flex; gap: .85em; margin-top: 1.8rem; margin-top: clamp(1.15rem, 3.2svh, 2.5rem); font-size: clamp(1rem,1.18vw,1.28rem) }
 .explore span { display: grid; place-items: center; width: 2.9em; height: 2.9em; color: white; background: var(--accent); border-radius: 50%; transition: background var(--fast), scale var(--fast) }
 .explore .arrow { width: 1.45em; height: 1.45em }
 .explore:hover span { background: var(--deep); scale: 1.07 }
 
-.optics-track { min-width: 0; pointer-events: none; user-select: none }
-.optics {
+.optics-track, .optics { display: contents }
+.optics { position: relative; width: var(--diameter); margin-inline: auto }
+.mechanism {
   width: var(--diameter); aspect-ratio: 1; margin-inline: auto;
-  position: relative; isolation: isolate;
+  position: relative; isolation: isolate; pointer-events: none; user-select: none;
 }
-.optics::before {
+.mechanism::before {
   content: ""; position: absolute; inset: 94% 11% -7% 4%;
   background: radial-gradient(ellipse, #0d1e5629, #1329770d 42%, transparent 70%);
 }
@@ -79,9 +82,11 @@
   .identity { padding: 0 }
   .identity h1 { font-size: clamp(3.1rem, 17.4vw, 7rem) }
   .profession { margin-top: clamp(1rem, 3vw, 1.6rem) }
+  .thesis { margin-top: 1.1rem; max-width: 100% }
+  .headline { font-size: clamp(1.45rem, 6.2vw, 2.2rem); max-width: 18em }
   .intro { max-width: 24em; margin-top: .35rem }
   .explore { margin-top: 1rem }
-  .optics-track { padding-block: calc(.14 * var(--diameter)) calc(.21 * var(--diameter)) }
+  .mechanism { margin-block: calc(.14 * var(--diameter)) calc(.18 * var(--diameter)) }
   .assembly { transform: rotate(17deg) }
   .imprint { font-size: .875rem }
   .imprint > div:last-child { column-gap: 1.45em }
@@ -100,4 +105,86 @@
   .optics .assembly { transform: none }
   .assembly img:not(.shell) { display: none }
   .assembly .shell { transform: none; height: 100%; top: 0 }
+}
+
+/* The same ordered list serves print, assistive technology, static media
+   and the moving exhibition. No live region or alternate spoken copy. */
+.principles {
+  grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1.15rem var(--gap); margin-block: 2rem 1rem; padding: 0; list-style: none;
+}
+.principles li { border-top: 1px solid var(--line); padding-top: .85rem; min-width: 0; overflow-wrap: anywhere }
+.principles li > div {
+  display: grid; grid-template-columns: auto minmax(0,1fr); align-items: baseline;
+  column-gap: .65rem; row-gap: .21em; line-height: 1.25;
+}
+.principle-number { color: var(--deep); font-weight: 580; font-size: .82rem; font-variant-numeric: tabular-nums; letter-spacing: .03em }
+.principle-number span, .leaders { display: none }
+.principles strong { font-weight: 600; font-size: clamp(1.1rem,1.46vw,1.5rem); letter-spacing: -.028em }
+.principles p { grid-column: 2; font-size: clamp(.91rem,1.07vw,1.1rem); color: var(--muted) }
+@media (max-width: 960px) {
+  .principles { grid-template-columns: repeat(2,minmax(0,1fr)) }
+}
+@media (max-width: 640px) {
+  .principles { grid-template-columns: 1fr; margin-block: 1.25rem 2rem; row-gap: .75rem }
+}
+
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  /* Compact layouts reserve one caption below the projected silhouette. */
+  :where(main:not([data-quality="still"])) .optics-track {
+    display: block; min-width: 0; padding-block: calc(.1 * var(--diameter)) calc(.17 * var(--diameter) + 4.75rem);
+  }
+  :where(main:not([data-quality="still"])) .optics { display: block }
+  :where(main:not([data-quality="still"])) .mechanism { margin-block: 0 }
+  .leaders { display: block; position: absolute; inset: 0; overflow: visible; pointer-events: none }
+  .leaders g { opacity: var(--trace,0) }
+  .leaders path { display: none; stroke: var(--accent); stroke-width: 1; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--trace,0)) }
+  .leaders circle { fill: var(--accent); stroke: var(--paper); stroke-width: 2 }
+  :where(main:not([data-quality="still"])) .principles {
+    position: absolute; top: 117%; left: 50%; transform: translateX(-50%);
+    width: min(40vw,22rem); display: grid; grid-template-columns: minmax(0,1fr);
+    margin: 0; gap: 0; pointer-events: none;
+  }
+  :where(main:not([data-quality="still"])) .principles li {
+    grid-area: 1 / 1; border: none; padding: 0;
+    opacity: clamp(0, (var(--reveal,0) - .12) * 1.25, 1);
+  }
+  :where(main:not([data-quality="still"])) .principles li > div {
+    grid-template-columns: auto auto; justify-content: center;
+    transform: translateY(calc(.35rem * (1 - var(--reveal,0))));
+  }
+  :where(main:not([data-quality="still"])) .principle-number span { display: inline }
+  :where(main:not([data-quality="still"])) .principles p {
+    grid-column: 1 / -1; text-align: center;
+    opacity: clamp(0, (var(--reveal,0) - .28) * 1.5, 1);
+  }
+  @media (max-width: 600px), (max-width: 960px) and (orientation: portrait) {
+    :where(main:not([data-quality="still"])) .optics-track { padding-top: calc(.14 * var(--diameter)) }
+    :where(main:not([data-quality="still"])) .principles { width: min(86vw,23rem) }
+    .principles strong { font-size: 1.28rem }
+    .principles p { font-size: 1rem }
+  }
+  @media (min-width: 601px) and (orientation: landscape) {
+    :where(main:not([data-quality="still"])) .hero { --diameter: min(39vw, calc(65svh - 8rem), 42rem) }
+  }
+
+  /* With room for six rows, use the strip of paper between name and
+     assembly. Only the type on the left draws in. The labels never zoom. */
+  @media (min-width: 76em) and (min-height: 42em) {
+    :where(main:not([data-quality="still"])) .hero { --diameter: min(39vw, 58svh, 42rem) }
+    :where(main:not([data-quality="still"])) .optics-track { padding: 0 }
+    :where(main:not([data-quality="still"])) .thesis { max-width: 50% }
+    .identity { transform: translateY(calc(-4.7svh * var(--annotate,0))) }
+    .identity h1 { transform-origin: left bottom; transform: scale(calc(1 - .45 * var(--annotate,0))) }
+    .leaders path { display: block }
+    :where(main:not([data-quality="still"])) .principles {
+      --diagram: 1; top: 50%; right: calc(114% + 1rem); left: auto;
+      width: min(16.4vw,17.4rem); height: clamp(24rem,108%,36rem);
+      transform: translateY(-50%); grid-template-rows: repeat(6,minmax(0,1fr));
+    }
+    :where(main:not([data-quality="still"])) .principles li { grid-area: auto; align-self: center }
+    :where(main:not([data-quality="still"])) .principles li > div { justify-content: end; column-gap: .55rem }
+    :where(main:not([data-quality="still"])) .principle-number span { display: none }
+    :where(main:not([data-quality="still"])) .principles p { text-align: right }
+  }
 }

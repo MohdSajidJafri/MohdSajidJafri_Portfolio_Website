@@ -24,7 +24,7 @@ Keep ExcelR and AMU in the same dark editorial spread. Show development work in 
 ### Home sequence
 The opening mechanism, film sequence and closing signature share a rhythm of individual parts coming together.
 
-1. **Cover.** The outer shell lifts first. The inner plates follow, then the projected shaft shortens as the near rim grows. Keep the name clear as its two baselines separate. Let the assembly recede as a blue rule travels toward the approaching work heading.
+1. **Cover.** The outer shell lifts first. The inner plates follow, then the projected shaft shortens as the near rim grows. Keep the name clear as its two baselines separate. The [six engineering principles](APERTURE.md#the-anatomy-of-an-engineer) use screen-space type, fine blue leaders on wide displays and one caption at a time on smaller screens. Let the assembly recede as a blue rule travels toward the approaching work heading.
 2. **Selected work.** Give each spread a short independent hold when it fits below the masthead. The opening film frames fan out in edit order. Each photograph opens from the edge nearest its text behind two diagonal blue sheets. Remove the mask before the hold and leave room for the full composition to settle. Direction reverses with the grid. Preserve each image’s proportions, caption, shared case-study transition and entire link area. On stacked screens, reveal the image by mid-screen without holding the article.
 3. **Contact.** Keep research and biography quiet. The leading edges return at the boundary of the blue field. The closing stroke splits into 48 drawn curves as the two words of the heading align. Let the original wire drawing stand at the bottom.
 

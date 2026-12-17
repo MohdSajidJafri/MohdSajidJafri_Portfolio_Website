@@ -2,6 +2,25 @@
 
 The opening object brings five parts into alignment. Three slashes on the outer shell repeat the mark beside the developer role. The 48 vanes around the central opening echo the 48 blue-field strokes of the signature at contact.
 
+## The anatomy of an engineer
+
+“Behind simplicity lies engineering.” introduces the sequence. The name remains the page heading. The six principles share one ordered list, read in the same order with or without motion.
+
+| Principle | Physical detail | Caption |
+| --- | --- | --- |
+| 01 Curiosity | Outer shell | Question the obvious. |
+| 02 Clarity | Iris | Understand before building. |
+| 03 Architecture | Repeated rotor vanes | Give complexity structure. |
+| 04 Engineering | Rotor hub | Turn intent into systems. |
+| 05 Precision | Bridge rim | Refine what others overlook. |
+| 06 Impact | Rear housing | Make the work matter. |
+
+On screens at least 76em wide and 42em tall, the name draws in to make room for six aligned captions. The first leader starts around 15% progress. Pause near 55% to see the full set. Markers retire as their surfaces disappear during the approach. The introduction to Selected work closes the sequence with “Principles, put into practice.”
+
+Compact screens use one indexed caption at a time below the object. The last caption stays after its marker recedes. Short viewports below 540px, static quality, reduced motion and script-free layouts present a reading list. The list has no live announcements.
+
+Edit the words in [profile content](../content/profile.ts). Keep the order aligned with the six projected points in [the aperture controller](../lib/aperture.ts). Their local coordinates use the renderer’s radius, angle, shaft height and tilt. During layout measurement, the controller caches the artwork width and the six text endpoints. Each scroll pose applies the existing plate scale, pitch, separation, camera roll and distance to the points. The SVG and text sit outside the transformed group.
+
 ## Scroll score
 
 | Progress | Composition |
@@ -37,6 +56,7 @@ These are goals and checks. No measurements or device results have been recorded
 - [ ] Run a production build and serve it locally with Node 22.x. Follow [the setup guide](../README.md#run-locally).
 - [ ] Inspect 320, 360, 390 and 430px portrait widths, phone landscape, a portrait tablet and a landscape tablet. Test a 1366 × 768 laptop and an ultrawide display. Check the full name, all navigation links, the clock, artwork clearances, safe areas and touch targets. Expand and collapse the mobile browser bars.
 - [ ] Scroll both ways, stop at each stage, rotate the screen mid-sequence and use Page Down, Home, End and Tab. Follow Selected work before scrolling. Open a case study, use Back and reload a direct section link. Check for a jump after fonts load.
+- [ ] At 15%, 35%, 55% and 65% check the leaders against their surfaces, especially the two rotor details. Reverse through the same poses. Check name clearance at the wide-layout threshold, then rotate to a single caption and confirm all six phrases are readable. With reduced motion or a screen reader, confirm a single ordered list and no repeated announcements.
 - [ ] Change reduced motion while on the page. Confirm that the art stays assembled, sticky holds disappear and all text stays readable. Try a data-saving browser, then disable scripting and check native links and content.
 - [ ] Check all five case studies, full-size artwork, disclosures, research metrics, skills, contact and the resume. At 200% text zoom, look for clipped links, obscured focus and unintended horizontal page scrolling. The enlarged PDF should pan inside its own frame.
 - [ ] In the network panel with a cold cache, compare requested hero variants on phone and desktop. Aim for 250–500 KB or less on mobile and 500 KB–1 MB or less on desktop. Check that PDF.js loads only on the resume route.

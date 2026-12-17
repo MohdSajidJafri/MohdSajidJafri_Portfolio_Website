@@ -53,7 +53,10 @@ export function Work() {
   const more = projects.filter(p => !p.featured);
   if (!projects.length) return null;
   return <section id="work" className="work wrap" aria-labelledby="selected">
-    <h2 id="selected">Selected <span>work</span></h2>
+    <header className="work-heading">
+      <h2 id="selected">Selected <span>work</span></h2>
+      <p>Principles, put into practice.</p>
+    </header>
     {selected.map((p,i) => <div className="work-scene" key={p.id}>
       <article className={"feature grid "+(i===0?"opening":i%2?"reverse":"")}>
         {p.showcase ? <Showcase image={p.showcase} id={p.id}/> :

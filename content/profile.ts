@@ -20,7 +20,16 @@ export const profile = {
   },
   resume: process.env.PUBLIC_RESUME !== "false" && existsSync(join(process.cwd(), "public", cv)) ? cv : null,
   portrait: null as Picture | null,
-  intro: "Good software makes complex work feel simple while keeping people in control.",
+  headline: "Behind simplicity lies engineering.",
+  intro: "I build intelligent systems that make complex things feel effortless.",
+  principles: [
+    { title: "Curiosity", phrase: "Question the obvious." },
+    { title: "Clarity", phrase: "Understand before building." },
+    { title: "Architecture", phrase: "Give complexity structure." },
+    { title: "Engineering", phrase: "Turn intent into systems." },
+    { title: "Precision", phrase: "Refine what others overlook." },
+    { title: "Impact", phrase: "Make the work matter." },
+  ],
   about: [
     "As a full-stack developer, I think about where complexity belongs. A shortcut in the code can mean an extra step for every user. A small change to how a system organizes information can make an entire screen unnecessary.",
     "I bring the same care to the experience of maintaining software. Someone returning to the code months later should be able to understand why a decision was made and what would change if they revisited it.",

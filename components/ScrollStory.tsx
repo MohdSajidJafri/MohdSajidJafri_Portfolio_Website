@@ -67,6 +67,7 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
     for (const s of sections) s.top = top(s.element);
     if (mode === "still") return;
 
+    cover.measure();
     vertical = portrait.matches;
     singleColumn = stacked.matches;
     bar = getComputedStyle(mast).position === "sticky" ? mast.offsetHeight : 0;

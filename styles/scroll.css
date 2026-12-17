@@ -15,7 +15,7 @@
         content: ""; display: block; height: min(36svh, 20rem);
       }
       main:not([data-quality="still"]) .optics {
-        position: sticky; top: calc((100svh + var(--mast-height) - var(--diameter)) / 2);
+        position: sticky; top: max(var(--mast-height), calc((100svh + var(--mast-height) - var(--diameter)) / 2 - 2.25rem));
       }
     }
   }
@@ -33,7 +33,7 @@
     transform-origin: left;
     transform: skewX(calc(-14deg * var(--open))) scaleX(calc(1 - .23 * var(--open)));
   }
-  .optics::before {
+  .mechanism::before {
     transform: scaleX(calc(1 - .32 * var(--lift,0)));
     opacity: calc(1 - .55 * var(--lift,0));
   }

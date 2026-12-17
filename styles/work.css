@@ -1,5 +1,7 @@
 .work { padding-block: var(--space) }
-.work h2 { margin-bottom: .85em }
+.work-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .65rem 2rem; margin-bottom: calc(.85 * var(--title)) }
+.work-heading h2 { flex: 1 1 auto; min-width: 0 }
+.work-heading p { color: var(--muted); font-size: var(--body); letter-spacing: -.025em }
 .work-scene { position: relative; --separation: calc(var(--space) * 1.4) }
 .work-scene + .work-scene { margin-top: var(--separation) }
 .work-scene + .work-scene::before {
@@ -162,7 +164,7 @@
 }
 @media (max-width: 900px) {
   .work-scene { --separation: var(--space) }
-  .work h2 { margin-bottom: .62em }
+  .work-heading { margin-bottom: calc(.62 * var(--title)) }
   .story .showcase { width: 100% }
   .reverse .showcase + .description { padding-right: 0 }
   .feature.grid,.abstract.grid,.prose.grid,.process.grid { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem }
