@@ -31,8 +31,8 @@
 }
 .plate { display: grid; place-items: center; overflow: hidden; aspect-ratio: 760 / 520 }
 .plate svg { width: 100%; transition: transform .85s var(--ease) }
-.fold { background: #e4e5e9 }
-.fold img { max-width: 63% }
+.aperture { background: #e4e5e9 }
+.aperture img { max-width: 63% }
 .pipeline { background: var(--accent) }
 .network { background: #d4e0ff }
 .ledger { background: #0c1031 }
@@ -78,7 +78,9 @@
 .description a::after { content: ""; position: absolute; inset: 0 }
 .feature:focus-within { outline: 3px solid var(--focus); outline-offset: 6px }
 .feature a:focus-visible { outline: none }
-.feature:is(:hover,:focus-within) .plate svg { transform: scale(1.055) }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .feature:is(:hover,:focus-within) .plate svg { transform: scale(1.055) }
+}
 .case-link { display: inline-flex; align-items: center; gap: 1rem; font-size: .95em; font-weight: 600; border-bottom: 1px solid; margin-top: 1.6rem; padding-block: .45rem }
 .feature:is(:hover,:focus-within) .case-link { color: var(--accent) }
 .feature:hover .arrow { translate: .32em }
@@ -92,6 +94,7 @@
 
 .story { padding-top: 2rem }
 .story .back { font-size: var(--small); margin-bottom: 2.8rem }
+.story header, .project-links, .byline p, .story figcaption { overflow-wrap: anywhere; min-width: 0 }
 .story h1 { font-size: clamp(3.1rem, 8.3vw, 9.2rem); max-width: 17ch; line-height: .98 }
 .byline { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .65rem; margin: 1.8rem 0 3rem }
 .byline p { justify-content: start; color: var(--muted) }
@@ -154,10 +157,12 @@
 .next span { display: block; font-size: 1rem; letter-spacing: 0; margin-bottom: 1.4rem }
 .next svg { display: inline-block; vertical-align: middle; width: .9em; height: .9em; color: var(--accent) }
 .next:hover { color: var(--accent) }
-@media (min-width: 901px) and (min-height: 700px) {
-  .process figure { position: sticky; top: calc(var(--bar) + 1rem) }
+@media (min-width: 901px) and (min-height: 700px) and (max-aspect-ratio: 19/10) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .process figure { position: sticky; top: calc(var(--mast-height) + 1rem) }
 }
 @media (max-width: 900px) {
+  .work-scene { --separation: var(--space) }
+  .work h2 { margin-bottom: .62em }
   .story .showcase { width: 100% }
   .reverse .showcase + .description { padding-right: 0 }
   .feature.grid,.abstract.grid,.prose.grid,.process.grid { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem }
@@ -167,9 +172,33 @@
   .opening .plate,.spread .plate { aspect-ratio: 760/520; padding: 0 }
   .abstract > :first-child { order: 2 }
   .story .back { margin-bottom: 1.25rem }
-  .story figcaption { font-size: .84rem }
+  .story figcaption { font-size: .875rem; line-height: 1.45 }
+  .story .showcase { margin-bottom: 2rem }
+  .story .showcase a { text-decoration: underline; text-underline-offset: .25em }
+  .description h3 { font-size: clamp(2rem, 6.8vw, 3.75rem) }
+  .description .case-link { margin-top: 1rem; min-height: 44px }
   .byline { margin-block: 1.25rem }
   .process li { padding-block: .15rem }
   .process li p { max-width: 60ch }
   .next { font-size: clamp(2.3rem,8vw,4rem) }
+}
+@media (min-width: 541px) and (max-width: 900px) {
+  .feature .description { max-width: 38rem }
+  .story .process figure { width: min(100%, 38rem); align-self: center }
+}
+@media (max-width: 540px) {
+  .story { padding-top: .85rem }
+  .story h1 { font-size: clamp(2.35rem,11.8vw,3.9rem); line-height: 1.03 }
+  .story .back { margin-bottom: .8rem }
+  .byline { margin: 1rem 0 1.4rem; align-items: flex-start }
+  .byline p { gap: .25rem .65rem }
+  .byline p span { flex-basis: 100%; font-size: var(--small) }
+  .project-links { font-size: .94rem; gap: .1rem 1.1rem }
+  .story .showcase figcaption { display: grid; gap: 0; padding-top: .65rem }
+  .outcomes dl { column-gap: 1.1rem }
+  .process summary { gap: .75rem }
+  .process summary span { flex: none }
+  .story .next { text-wrap: balance; margin-bottom: .75rem }
+  .story .relay { padding-inline: .5rem; overflow-wrap: anywhere }
+  .story .receivers { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem }
 }

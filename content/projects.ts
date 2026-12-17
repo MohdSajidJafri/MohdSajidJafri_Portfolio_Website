@@ -1,6 +1,6 @@
 import type { Picture } from "./profile";
 
-export type Diagram = "pipeline" | "network" | "ledger" | "fold" | "playback";
+export type Diagram = "pipeline" | "network" | "ledger" | "aperture" | "playback";
 export interface Project {
   id: string;
   slug: string;

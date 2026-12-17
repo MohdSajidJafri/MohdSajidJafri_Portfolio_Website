@@ -1,33 +1,54 @@
-/* The page is always the scroll surface. Zero-valued poses are the
-   original poster, including when scripting or motion is unavailable. */
+/* Native scroll, no spacer on a static or script-free page. Reserve the
+   reading distance in CSS so a deep link has a position before hydration. */
+@media screen and (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 540px) {
+  @supports (height: 1svh) and (position: sticky) {
+    @media (min-width: 601px) and (orientation: landscape), (min-width: 961px) {
+      main:not([data-quality="still"]) .hero::after {
+        content: ""; display: block; height: min(106svh, 75rem); pointer-events: none;
+      }
+      main:not([data-quality="still"]) .cover-sheet {
+        position: sticky; top: var(--dock, var(--mast-height));
+      }
+    }
+    @media (max-width: 600px), (max-width: 960px) and (orientation: portrait) {
+      main:not([data-quality="still"]) .optics-track::after {
+        content: ""; display: block; height: min(36svh, 20rem);
+      }
+      main:not([data-quality="still"]) .optics {
+        position: sticky; top: calc((100svh + var(--mast-height) - var(--diameter)) / 2);
+      }
+    }
+  }
+}
+
 @media screen and (prefers-reduced-motion: no-preference) {
-  .hero { --fold: 0 }
-  .identity .given, .identity .family { display: inline-block }
+  .identity { --open: 0; --approach: 0 }
   .identity .given {
-    transform-origin: left bottom;
-    transform: translateY(calc(-14% * var(--fold))) scale(calc(1 - .1 * var(--fold)));
+    transform: translateY(calc(-6% * var(--open))) scale(calc(1 - .05 * var(--open) - .08 * var(--approach)));
   }
   .identity .family {
-    transform: translateX(calc(26% * var(--fold)));
+    transform: translateX(calc(17% * var(--open))) scale(calc(1 - .08 * var(--approach)));
   }
   .hero .stripes {
     transform-origin: left;
-    transform: scaleX(calc(1 - .46 * var(--fold)));
+    transform: skewX(calc(-14deg * var(--open))) scaleX(calc(1 - .23 * var(--open)));
   }
-  .hero .model {
-    transform-origin: 50% 74%;
-    transform: translateY(calc(9% * var(--fold))) scale(calc(1 - .27 * var(--fold)));
+  .optics::before {
+    transform: scaleX(calc(1 - .32 * var(--lift,0)));
+    opacity: calc(1 - .55 * var(--lift,0));
   }
-  .hero .model::before {
-    transform: rotate(-4deg) scaleX(calc(1 + var(--fold) * .4));
+  .imprint::before {
+    content: ""; position: absolute; inset: -1px 0 auto; height: 1px;
+    background: var(--accent); transform-origin: right;
+    transform: scaleX(var(--rule,0));
   }
   #selected { --gather: 0; overflow: clip; padding-bottom: .09em }
   #selected span {
     display: inline-block;
     transform: translateX(calc(.85em * var(--gather)));
   }
-  @media (max-width: 760px) {
-    .hero .model { transform: translateY(calc(4% * var(--fold))) scale(calc(1 - .15 * var(--fold))) }
+  @media (max-width: 600px), (max-width: 960px) and (orientation: portrait) {
+    .identity .family { transform: translateX(calc(7% * var(--open))) }
     #selected span { transform: translateX(calc(.28em * var(--gather))) }
   }
 
@@ -39,9 +60,9 @@
     --release: 0;
     --sequence: 1;
   }
-  @media (min-width: 960px) and (min-height: 680px) and (scripting: enabled) {
-    .work .work-scene { --separation: var(--space) }
-    .work-scene::after {
+  @media (min-width: 961px) and (min-height: 680px) and (pointer: fine) and (scripting: enabled) {
+    main:not([data-quality="still"]) .work .work-scene { --separation: var(--space) }
+    main:not([data-quality="still"]) .work-scene::after {
       display: block;
       content: "";
       height: min(22svh, 16vw, 15rem);
@@ -73,7 +94,7 @@
     --stack: calc((3 - var(--frame)) * (1 - var(--sequence)));
     translate: calc(72px * var(--stack)) calc(-15px * var(--stack) - 34px * var(--pulse));
   }
-  .work-scene .pipeline .plane rect {
+  main[data-quality="enhanced"] .work-scene .pipeline .plane rect {
     fill: color-mix(in srgb, #0b1487, #688aff calc(100% * var(--pulse)));
   }
   .work-scene .print {
@@ -101,20 +122,20 @@
   .work-scene .device-shot::before,
   .work-scene .device-shot::after {
     content: ""; position: absolute; inset: 0; z-index: -1;
-    background: var(--accent); --lead: calc(18% * var(--opening));
+    background: var(--accent); --reveal: calc(18% * var(--opening));
   }
   .work-scene .device-shot::after {
-    background: #b5c3ff; --lead: calc(8% * var(--opening));
+    background: #b5c3ff; --reveal: calc(8% * var(--opening));
   }
   .work-scene .device-shot img,
   .work-scene .device-shot::before,
   .work-scene .device-shot::after {
-    clip-path: polygon(calc(var(--upper) - var(--lead, 0%)) 0, 100% 0, 100% 100%, calc(var(--lower) - var(--lead, 0%)) 100%);
+    clip-path: polygon(calc(var(--upper) - var(--reveal, 0%)) 0, 100% 0, 100% 100%, calc(var(--lower) - var(--reveal, 0%)) 100%);
   }
   .work-scene .reverse .device-shot img,
   .work-scene .reverse .device-shot::before,
   .work-scene .reverse .device-shot::after {
-    clip-path: polygon(0 0, calc(100% - var(--lower) + var(--lead, 0%)) 0, calc(100% - var(--upper) + var(--lead, 0%)) 100%, 0 100%);
+    clip-path: polygon(0 0, calc(100% - var(--lower) + var(--reveal, 0%)) 0, calc(100% - var(--upper) + var(--reveal, 0%)) 100%, 0 100%);
   }
   .work-scene .meta {
     position: relative;
@@ -163,9 +184,8 @@
   .closing .signature {
     --fan: clamp(0, (var(--resolve) - .13) / .87, 1);
   }
-  .closing .signature path {
-    /* A single pen stroke separates into the same 48 sheets that made
-       the opening model. At rest this matches the SVG transforms. */
+  main[data-quality="enhanced"] + #contact .signature path {
+    /* The 48 pen strokes echo the vanes inside the opening assembly. */
     --index: calc(23.5 + (var(--leaf) - 23.5) * var(--fan));
     --draw: clamp(0, (var(--resolve) - .27 * var(--lag)) / .72, 1);
     transform-origin: 155px 215px;
@@ -187,4 +207,11 @@
     .closing h2 span { transform: translateX(calc(.12em * (1 - var(--resolve)))) }
     #contact::before, #contact::after { height: 2rem }
   }
+  /* Keep the full photograph and the finished signature on modest GPUs.
+     A single transform replaces the three moving clip paths. */
+  main:not([data-quality="enhanced"]) .work-scene .device-shot img { clip-path: none }
+  main:not([data-quality="enhanced"]) .work-scene .device-shot::before,
+  main:not([data-quality="enhanced"]) .work-scene .device-shot::after { content: none }
+  main[data-quality="balanced"] + #contact .signature { opacity: calc(.42 + .58 * var(--resolve)) }
+  main[data-quality="still"] .work-scene .print .plane { translate: none }
 }

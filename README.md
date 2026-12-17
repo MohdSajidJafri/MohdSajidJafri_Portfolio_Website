@@ -1,4 +1,4 @@
-![Mohd Sajid Jafri, full-stack developer, beside a sculpted blue S](public/share.png)
+![Mohd Sajid Jafri, full-stack developer, beside a five-part ultramarine aperture](public/share.png)
 
 [Resume (PDF)](public/resume/public-cv.pdf) · [LinkedIn](https://linkedin.com/in/mohdsajidjafri/) · [GitHub](https://github.com/MohdSajidJafri) · [Email](mailto:sajidjafri86@gmail.com)
 
@@ -6,7 +6,7 @@
 
 My portfolio documents five projects in automation, real-time systems and web application development. Each case study follows an engineering decision from the problem it solves to the way it works in the product.
 
-This repository contains the portfolio itself, built with **Next.js 16, React 19, TypeScript, CSS and WebGL**. Explore the projects below or jump to [how the portfolio works](#how-the-portfolio-works) and [local setup](#run-locally).
+This repository contains the portfolio itself, built with **Next.js 16, React 19, TypeScript and CSS**. Explore the projects below or jump to [how the portfolio works](#how-the-portfolio-works) and [local setup](#run-locally).
 
 ## Selected work
 
@@ -20,13 +20,15 @@ This repository contains the portfolio itself, built with **Next.js 16, React 19
 
 ## How the portfolio works
 
-### One model, two ways to render it
+### Inside the aperture
 
-The blue **S** consists of 48 curved layers. The [WebGL renderer](lib/viewer.ts) and the [offline artwork generator](scripts/render-art.mjs) share the same [geometry](lib/fold.mjs). That lets the page display a matching still immediately, then load the interactive renderer when the sculpture enters view. Visitors can drag it or use the rotation buttons. If WebGL fails, the still remains visible.
+The cover opens like an exploded engineering drawing. Two outer rings separate to expose a bridge, a 48-vane rotor and an iris. As the rings come back into alignment, the near rim grows faster than the rear housing. Scrolling back reverses the entire sequence.
+
+The [geometry and lighting](scripts/aperture.mjs) run offline. The [art generator](scripts/render-art.mjs) writes transparent WebP plates at four resolutions. In the browser, [five transforms](lib/aperture.ts) create depth without a live 3D rendering context. A single assembled print serves reduced-motion and script-free layouts.
 
 ### Motion follows the reader
 
-[ScrollStory](components/ScrollStory.tsx) reads native scroll position and updates CSS properties for the cover, project panels and contact section. Scrolling backward reverses the sequence. The layout adapts to short screens and reduced-motion preferences, and the case studies remain accessible through ordinary links.
+[ScrollStory](components/ScrollStory.tsx) shares cached section positions between the navigation, cover, projects and contact. It schedules a frame when input or layout changes. On portrait screens, the introduction scrolls freely while the aperture briefly holds in view. The **Selected work** link skips the sequence at any point.
 
 ### One project record drives the site
 
@@ -52,7 +54,7 @@ Open [the homepage](http://localhost:3000) or go directly to [the WatchSync case
 | `npm run dev` | Start the Next.js development server. |
 | `npm run build` | Create the production build and generate the case study pages. |
 | `npm start` | Serve an existing production build locally. |
-| `npm run art` | Regenerate the sculpture stills and share graphic after changing the model or artwork. These assets are already committed. |
+| `npm run art` | Regenerate the aperture layers, assembled print and share graphic. These assets ship with the source. |
 
 ## Update the portfolio
 
@@ -71,4 +73,4 @@ Both variables in [.env.example](.env.example) are optional. Redeploy after chan
 | `SITE_URL` | Sets the HTTPS origin for canonical links, social images and the sitemap. Production builds fall back to [Vercel’s production domain](https://vercel.com/docs/environment-variables/system-environment-variables#vercel_project_production_url) when available. |
 | `PUBLIC_RESUME` | Defaults to `true`. Set it to `false` to hide resume links and disable the reader. **The PDF remains publicly accessible while the file is deployed.** |
 
-[Design system](docs/DESIGN_SYSTEM.md) · [Engineering decisions](docs/DECISIONS.md) · [Maintenance and release checklist](docs/OWNER_HANDOFF.md)
+[Design system](docs/DESIGN_SYSTEM.md) · [Engineering decisions](docs/DECISIONS.md) · [Motion and performance checklist](docs/APERTURE.md) · [Maintenance guide](docs/OWNER_HANDOFF.md)

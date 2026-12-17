@@ -3,7 +3,8 @@
 .signature { position: absolute; z-index: -1; width: 44%; right: -2%; top: 50%; transform: translateY(-50%); color: #aabaff; pointer-events: none }
 .closing h2 { font-size: clamp(4.1rem,10vw,11rem); letter-spacing: -.067em; line-height: .95; margin-left: -.04em }
 .reach { display: flex; position: relative; align-items: center; gap: 1rem; margin-top: 1.5rem }
-.reach a { font-size: clamp(1.15rem, 2.65vw, 3rem); letter-spacing: -.04em; border-bottom: 1px solid var(--line); padding-bottom: .08em; overflow-wrap: anywhere }
+.reach a { font-size: clamp(1.15rem, 2.65vw, 3rem); letter-spacing: -.04em; border-bottom: 1px solid var(--line); padding-bottom: .08em; overflow-wrap: anywhere; min-width: 0; min-height: 44px; display: flex; align-items: center }
+.reach .copy { flex: none }
 .reach a:hover { border-color: white }
 .copy { display: grid; place-items: center; width: 2.5em; height: 2.5em; min-width: 44px; min-height: 44px; border-radius: 50%; border: 1px solid var(--line); transition: background var(--fast),color var(--fast) }
 .copy:hover { color: var(--accent); background: white }
@@ -16,9 +17,16 @@
 @media (max-width: 700px) {
   .closing { padding: 0 0 4rem }
   .signature { width: min(80%,20rem); position: static; transform: none; margin: auto; padding-top: 1.6rem }
-  .closing h2 { font-size: 17vw }
+  .closing h2 { font-size: min(17vw,6rem) }
   .reach { gap: .6rem; margin-top: .9rem }
-  .reach a { font-size: 5.65vw }
+  .reach a { font-size: clamp(1rem,5.8vw,2rem) }
   .social { gap: .25rem 1.15rem }
   .colophon .mark { display: none }
+}
+@media (max-width: 540px) {
+  .social { border-top: 1px solid var(--line); padding-block: .9rem; gap: .45rem clamp(.75rem,4vw,1.3rem); font-size: .94rem }
+  .social .resume-links { gap: .1rem 1.1rem }
+  .colophon { padding-block: .75rem; gap: .4rem 1rem }
+  .feedback { max-width: 100%; line-height: 1.35 }
+  .closing { padding-bottom: 4.6rem }
 }

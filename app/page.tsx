@@ -11,7 +11,7 @@ export const metadata = metadataFor(profile.role + " in " + profile.city, profil
 export default function Home() {
   return <>
     <PersonSchema />
-    <main id="main">
+    <main id="main" className="portfolio">
       <Hero/>
       <Work/>
       <Experience/>

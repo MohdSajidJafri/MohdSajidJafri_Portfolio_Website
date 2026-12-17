@@ -22,7 +22,7 @@ export function Showcase({ image, id, article = false }: {
       <img src={full} alt={image.alt} width={1672} height={941}
         srcSet={widths.map(w => source(w) + " " + w + "w").join(", ")}
         sizes={article ? "(max-width: 900px) 89vw, (max-width: 1500px) 82vw, 1232px"
-          : "(max-width: 900px) 89vw, (max-width: 1734px) 51vw, 875px"}
+          : "auto, (max-width: 900px) 89vw, (max-width: 1734px) 51vw, 875px"}
         loading={article ? "eager" : "lazy"} fetchPriority={article ? "high" : "auto"}
         decoding="async"/>
     </div>

@@ -9,7 +9,7 @@ export function Process({ stages, visual, id, textOnly, secondary }: {
 }) {
   const [active,setActive] = useState<number | undefined>(0);
   const [enhanced,enable] = useState(false);
-  useEffect(() => enable(Boolean(visual && visual!=="fold")), [visual]);
+  useEffect(() => enable(Boolean(visual && visual!=="aperture")), [visual]);
   return <section className={textOnly ? "process grid text-process" : "process grid"} aria-label="Process">
     {!textOnly && <figure>
       <div style={secondary ? undefined : {viewTransitionName:"plate-"+id}}><Plate visual={visual} stage={enhanced ? active : undefined}/></div>

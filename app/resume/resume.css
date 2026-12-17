@@ -14,9 +14,21 @@
 .resume-zoom button:disabled { opacity: .48; cursor: default }
 .resume-zoom button:enabled:hover { color: var(--accent) }
 .resume-zoom output { min-width: 5ch; text-align: center }
-.resume-frame { overflow-x: auto; letter-spacing: normal; box-shadow: 0 8px 34px #14171f10 }
+.resume-frame { overflow-x: auto; overscroll-behavior-x: contain; letter-spacing: normal; box-shadow: 0 8px 34px #14171f10 }
 .resume-sheet { background: white; aspect-ratio: 612 / 792 }
 .resume-sheet + .resume-sheet { margin-top: 1rem }
 .resume-sheet .react-pdf__Page__canvas { max-width: none }
 .resume-sheet .textLayer ::selection { background: #233feb45; color: transparent }
 .resume-sheet .annotationLayer a:focus-visible { outline-offset: 1px }
+@media (max-width: 640px) {
+  .resume-page { padding-top: .75rem }
+  .resume-page > header { gap: .25rem .65rem; padding-block: .5rem }
+  .resume-page h1 { font-size: clamp(1.8rem,8.75vw,2.6rem) }
+  .resume-zoom { gap: .25rem; background: var(--paper) }
+  .resume-zoom button:last-child { margin-left: auto }
+  .resume-frame { box-shadow: none; outline: 1px solid var(--line) }
+  .resume-frame:focus-visible { outline: 3px solid var(--focus) }
+}
+@media (max-width: 640px) and (min-height: 660px) {
+  .resume-zoom { position: sticky; top: var(--mast-height); z-index: 2; padding-block: .25rem }
+}

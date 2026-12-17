@@ -1,15 +1,33 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export function Clock({ zone }: { zone: string }) {
   const [time,setTime] = useState("");
+  const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat("en-US",{ timeZone:zone, hour:"2-digit",minute:"2-digit",hour12:true });
-    const update = () => setTime(formatter.format(new Date()));
+    let visible = !window.IntersectionObserver;
+    let timer: number | undefined;
+    const update = () => {
+      clearTimeout(timer);
+      if (!visible || document.hidden) return;
+      const now = Date.now();
+      setTime(formatter.format(now));
+      timer = window.setTimeout(update,60000-now%60000);
+    };
+    const observer = window.IntersectionObserver ? new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }) : null;
+    if (ref.current) observer?.observe(ref.current);
+    document.addEventListener("visibilitychange",update);
     update();
-    const timer = window.setInterval(update,15000);
-    return () => clearInterval(timer);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange",update);
+      clearTimeout(timer);
+    };
   },[zone]);
-  return <span className="clock">{time} IST</span>;
+  return <span ref={ref} className="clock">{time} IST</span>;
 }

@@ -23,7 +23,7 @@
 :where(.study,.record) details { margin-block: 1.35rem; font-size: .94em }
 :where(.study,.record) summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: 1rem 0; font-weight: 600; border-block: 1px solid var(--line) }
 :where(.study,.record) summary::-webkit-details-marker { display: none }
-:where(.study,.record) summary:after { content: ""; width: .62em; height: .62em; border-right: 1.7px solid; border-bottom: 1.7px solid; rotate: 45deg; margin-right: .3em; transition: rotate var(--fast) }
+:where(.study,.record) summary:after { content: ""; flex: none; width: .62em; height: .62em; border-right: 1.7px solid; border-bottom: 1.7px solid; rotate: 45deg; margin-inline: .75em .3em; transition: rotate var(--fast) }
 :where(.study,.record) details[open] summary:after { rotate: 225deg }
 :where(.study,.record) summary:hover { color: var(--accent) }
 .research summary:hover { color: #b3c5ff }
@@ -38,7 +38,7 @@
 .method figcaption svg { color: var(--thread) }
 .strands { width: 100%; height: clamp(2.25rem,3.55vw,3.8rem); fill: none; stroke: var(--thread); stroke-width: 1.1 }
 .input-pair, .input-pair ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
-.input-pair > div { display: flex; flex-direction: column }
+.input-pair > div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere }
 .input-pair strong {
   display: grid; place-items: center; flex: 1; margin-inline: .35rem; padding-block: .5em;
   font-weight: 550; border-block: 1px solid #536182; background: #1e2639; overflow-wrap: anywhere;
@@ -46,7 +46,7 @@
 .input-pair ul { list-style: none; padding: .6em 0; font-weight: 600; color: #cad6ff }
 .input-pair .strands { height: clamp(1.65rem,2.25vw,2.5rem); stroke-width: .95 }
 .input-pair > div:first-child { border-right: 1px solid var(--line) }
-.classifier { background: var(--accent); color: white; margin-inline: auto; width: fit-content; padding: .82em 1.4em }
+.classifier { background: var(--accent); color: white; margin-inline: auto; width: fit-content; max-width: 100%; padding: .82em 1.4em }
 .classifier svg { flex: none }
 .metrics { min-width: 0; margin: 1.55rem 0 0; border: none; padding: 0; text-align: center }
 .metrics legend { color: var(--muted); padding: 0; margin: auto; font-size: var(--small) }
@@ -97,7 +97,7 @@
 .leadership li::marker { color: var(--accent) }
 .toolkit h3 { grid-column: span 4 }
 .toolkit dl { grid-column: span 8; font-size: .95em }
-.toolkit dl div { display: grid; grid-template-columns: 33% 1fr; gap: .45rem; padding: 1.1rem 0; border-top: 1px solid var(--line) }
+.toolkit dl div { display: grid; grid-template-columns: 33% minmax(0,1fr); gap: .45rem; padding: 1.1rem 0; border-top: 1px solid var(--line) }
 .toolkit dt { font-weight: 600 }
 .toolkit dd { color: var(--muted) }
 .skill-list {
@@ -122,6 +122,14 @@
 .toolkit dd a { width: fit-content; display: flex; font-size: .92em; color: var(--deep) }
 @media (max-width: 1000px) {
   .method { grid-column: 7/-1 }
+  .notes { align-items: start }
+  .leadership h3, .highlights dd:first-of-type { text-wrap: balance; line-height: 1.1 }
+}
+@media (min-width: 801px) and (max-width: 1000px) {
+  .toolkit h3 { grid-column: span 3 }
+  .toolkit dl { grid-column: span 9 }
+  .record dt { grid-column: span 3 }
+  .study header > p { text-wrap: balance }
 }
 @media (max-width: 800px) {
   .study .grid,.biography.grid,.leadership.grid,.toolkit.grid,.record dl > div { display: block }
@@ -129,7 +137,8 @@
   .study header div + div { margin-block: 1rem }
   .study header > p { text-align: left }
   .internship-work > div + div { margin-top: 1.55rem }
-  .method { max-width: 32rem; margin-top: 3rem }
+  .method { max-width: 32rem; margin: 2.5rem auto 0 }
+  .education p, .leadership ul { line-height: 1.5 }
   .biography h2 { margin-bottom: 2rem }
   .biography img { width: 70%; margin-bottom: 1.5rem }
   .highlights dd:first-of-type { margin-block: .4rem .6rem; font-size: clamp(2rem,8vw,3.5rem) }
@@ -137,8 +146,20 @@
   .record dd:last-child { max-width: 45ch }
 }
 @media (max-width: 540px) {
+  .study header { padding-block: 1.2rem }
+  .study header div + div { margin-block: .75rem .45rem }
+  .study .notes { padding-top: 2rem }
+  .notes h4 { font-size: clamp(1.65rem,7.6vw,2.1rem) }
+  .classifier { padding-inline: .8em }
+  .record > h3,.leadership h3,.toolkit h3 { font-size: clamp(1.65rem,7.7vw,2.25rem); line-height: 1.09 }
+  .record dl > div { padding-block: 1.15rem }
+  .record details dd { margin-top: .35rem }
+  .leadership article span { flex-basis: 100% }
+  .education { margin-top: 1.8rem; padding-top: 1.15rem }
   .toolkit dl div { display: block }
   .toolkit dd { margin-top: .85rem }
+  .skill-list { gap: .95rem 1.25rem }
+  .skill-list + .ink-link { margin-top: .8rem }
   .method { font-size: .875rem }
   .input-pair strong { margin-inline: .12rem; letter-spacing: -.035em }
 }

@@ -1,62 +1,103 @@
-.hero { display: flex; flex-direction: column; min-height: calc(100svh - var(--bar) - env(safe-area-inset-top)) }
-.poster { display: grid; grid-template-columns: 53% 47%; flex: 1; align-items: center; padding-block: clamp(2.5rem, 5vh, 5rem); position: relative }
-.identity { position: relative; z-index: 1; pointer-events: none; padding-left: .25vw }
-.identity > * { pointer-events: auto; width: fit-content }
-.identity h1 {
-  font-size: clamp(4.25rem, min(9.3vw, 16svh), 10.1rem); font-weight: 570;
-  line-height: .94; letter-spacing: -.067em; margin-left: -.053em; text-wrap: nowrap;
+/* The paper, type and all five physical parts are present before hydration. */
+.hero { --diameter: min(39vw, 42rem); position: relative }
+.cover-sheet {
+  display: flex; flex-direction: column;
+  min-height: calc(100vh - var(--mast-height));
+  min-height: calc(100svh - var(--mast-height));
 }
+.poster {
+  flex: 1; display: grid; grid-template-columns: 53% 47%; align-items: center;
+  padding-block: clamp(2rem,5svh,5rem);
+}
+.identity { position: relative; z-index: 1; min-width: 0; padding-left: .25vw }
+.identity > * { width: fit-content }
+.identity h1 {
+  font-size: clamp(3.1rem, 9.2vw, 10rem);
+  font-size: clamp(3.1rem, min(9.2vw, 15svh), 10rem);
+  font-weight: 570; line-height: .95; letter-spacing: -.067em; margin-left: -.053em;
+  text-wrap: initial; max-width: 100%;
+}
+.identity .given,.identity .family { display: inline-block; max-width: 100%; transform-origin: left center }
 .identity h1 [aria-hidden] { color: var(--accent) }
-.profession { display: flex; align-items: center; gap: .54em; font-size: clamp(1.26rem,1.82vw,2.06rem); margin-top: clamp(1.6rem, 2.65vw, 3rem); font-weight: 590; letter-spacing: -.036em }
+.profession { display: flex; align-items: center; gap: .54em; font-size: clamp(1.26rem,1.82vw,2.06rem); margin-top: clamp(1.45rem, 2.5vw, 3rem); font-weight: 590; letter-spacing: -.036em }
 .stripes { width: 1.16em; height: auto; color: var(--accent); flex: none }
-.intro { max-width: min(23em, 92%); color: var(--muted); margin-top: .5em; font-size: clamp(1.06rem, 1.45vw, 1.48rem); line-height: 1.45 }
-.explore { display: flex; gap: .85em; margin-top: clamp(1.7rem, 4.8vh, 3.6rem); font-size: clamp(1rem,1.18vw,1.28rem) }
+.intro { max-width: min(22em, 92%); color: var(--muted); margin-top: .5em; font-size: clamp(1.06rem, 1.45vw, 1.48rem); line-height: 1.45 }
+.explore { display: flex; gap: .85em; margin-top: 1.8rem; margin-top: clamp(1.35rem, 4.5svh, 3.6rem); font-size: clamp(1rem,1.18vw,1.28rem) }
 .explore span { display: grid; place-items: center; width: 2.9em; height: 2.9em; color: white; background: var(--accent); border-radius: 50%; transition: background var(--fast), scale var(--fast) }
 .explore .arrow { width: 1.45em; height: 1.45em }
 .explore:hover span { background: var(--deep); scale: 1.07 }
-.sculpture { justify-self: center; width: min(115%, 76svh, 51rem); position: relative; margin-block: -2.2rem -1.6rem }
-.model { aspect-ratio: 1; position: relative; isolation: isolate }
-.model img,.model canvas { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none }
-.model canvas { opacity: 0; pointer-events: none }
-.model canvas[data-active=true] { pointer-events: auto; cursor: grab; touch-action: pan-y pinch-zoom }
-.model canvas:active { cursor: grabbing }
-.model::before { content: ""; position: absolute; inset: 91% 17% -1%; background: radial-gradient(ellipse, #14163426, transparent 68%); z-index: -1; transform: rotate(-4deg) }
-.turner { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: .875rem; color: var(--muted); gap: .2rem }
-.turner button { min-width: 44px; min-height: 44px; display: grid; place-items: center }
-.turner button:hover { color: var(--accent) }
-.turn-right svg { transform: scaleX(-1) }
-.turner .reset { display: flex; gap: .9rem; font-weight: 550; padding-right: .5rem }
-.reset::before { content: ""; height: 1rem; border-left: 1px solid var(--line) }
-.reset:hover { text-decoration: underline; text-underline-offset: .22em }
-.imprint { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-block: clamp(.75rem,1.3vw,1.5rem); font-size: clamp(.93rem, 1.12vw, 1.16rem) }
-.imprint > div { display: flex; align-items: center; gap: .6em }
-.imprint > div:last-child { gap: 2em }
-.clock { font-variant-numeric: tabular-nums; color: var(--muted); border-left: 1px solid var(--line); padding-left: 1em; margin-left: .35em }
-@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
-  .hero { min-height: auto }
-  .poster { padding-block: 12vw }
-  .sculpture { width: 119% }
+
+.optics-track { min-width: 0; pointer-events: none; user-select: none }
+.optics {
+  width: var(--diameter); aspect-ratio: 1; margin-inline: auto;
+  position: relative; isolation: isolate;
 }
-@media (max-width: 760px) {
-  .hero { min-height: 0 }
-  .poster { grid-template-columns: 100%; padding: clamp(2.4rem, 9vw, 4rem) 0 1.25rem }
+.optics::before {
+  content: ""; position: absolute; inset: 94% 11% -7% 4%;
+  background: radial-gradient(ellipse, #0d1e5629, #1329770d 42%, transparent 70%);
+}
+.assembly { position: absolute; inset: 0; transform: rotate(32deg) }
+.assembly picture { display: contents }
+.assembly img {
+  position: absolute; top: 12.5%; left: 0; width: 100%; height: 75%;
+  transform: translateY(var(--seat));
+}
+.assembly .base   { --seat: 24.133% }
+.assembly .bridge { --seat: 12.933% }
+.assembly .rotor  { --seat: 0% }
+.assembly .iris   { --seat: -12.933% }
+.assembly .shell  { --seat: -24.133% }
+
+.imprint {
+  display: flex; align-items: center; justify-content: space-between; position: relative;
+  border-top: 1px solid var(--line); padding-block: clamp(.4rem,.8vw,1rem);
+  font-size: clamp(.93rem, 1.12vw, 1.16rem); flex-wrap: wrap; column-gap: 1.5rem;
+}
+.imprint > div { display: flex; align-items: center; gap: .6em; flex-wrap: wrap }
+.imprint > div:last-child { column-gap: 2em }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); border-left: 1px solid var(--line); padding-left: 1em; margin-left: .35em; min-width: 8.3em }
+@supports (height: 1svh) {
+  .hero { --diameter: min(39vw, 58svh, 42rem) }
+}
+@media (max-height: 640px) and (orientation: landscape) {
+  @supports (height: 1svh) {
+    .hero { --diameter: min(39vw, 51svh) }
+  }
+  .poster { padding-block: 1.25rem }
+  .profession { margin-top: 1.1rem }
+  .intro { font-size: 1rem }
+  .explore { margin-top: 1rem }
+  .imprint { font-size: .875rem }
+}
+@media (max-width: 600px), (max-width: 960px) and (orientation: portrait) {
+  .hero { --diameter: min(76vw, 24rem) }
+  @supports (height: 1svh) {
+    .hero { --diameter: min(76vw, max(15rem,44svh), 24rem) }
+  }
+  .cover-sheet { min-height: auto }
+  .poster { grid-template-columns: 100%; padding: clamp(1.25rem, 6.2vw, 3.5rem) 0 0 }
   .identity { padding: 0 }
-  .identity h1 { font-size: clamp(3.4rem, 17vw, 7.2rem); line-height: .95 }
-  .profession { margin-top: 1.35rem }
+  .identity h1 { font-size: clamp(3.1rem, 17.4vw, 7rem) }
+  .profession { margin-top: clamp(1rem, 3vw, 1.6rem) }
   .intro { max-width: 24em; margin-top: .35rem }
-  .explore { margin-top: 1.25rem }
-  .sculpture { width: min(100%, 26rem); margin: -.3rem auto 0 }
-  .imprint { font-size: .875rem; flex-wrap: wrap; column-gap: 1.5rem }
-  .imprint > div:last-child { gap: 1.4em }
+  .explore { margin-top: 1rem }
+  .optics-track { padding-block: calc(.14 * var(--diameter)) calc(.21 * var(--diameter)) }
+  .assembly { transform: rotate(17deg) }
+  .imprint { font-size: .875rem }
+  .imprint > div:last-child { column-gap: 1.45em }
 }
-@media (max-width: 530px) {
-  .imprint { display: grid; gap: .2rem }
-  .imprint > div { min-height: 2rem }
+@media (max-width: 540px) {
+  .imprint { display: grid; padding-top: 1rem }
+  .clock { padding-left: .7em; margin-left: 0; min-width: 7.4em }
+  .identity h1 { font-size: min(17.4vw, 7rem) }
 }
-@media (min-width: 761px) and (min-aspect-ratio: 2/1) {
-  .sculpture { width: min(110%, max(25rem, 80svh)) }
+@media (max-width: 370px) {
+  .intro { font-size: 1rem }
+  .profession { font-size: 1.15rem }
+  .imprint > div { gap: .4em }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .identity { animation: settle .68s var(--ease) }
-  @keyframes settle { from { transform: translateX(-1.2rem); opacity: .68 } }
+@media (scripting: none), (prefers-reduced-motion: reduce), (prefers-reduced-data: reduce) {
+  .optics .assembly { transform: none }
+  .assembly img:not(.shell) { display: none }
+  .assembly .shell { transform: none; height: 100%; top: 0 }
 }

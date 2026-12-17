@@ -3,6 +3,12 @@ import { Playback } from "./Playback";
 
 const range = (count: number) => Array.from({ length:count },(_,i) => i);
 
+// One continuous SVG path definition per waveform instead of 245 nodes.
+const waveforms = range(7).map(i => range(35).map(j => {
+  const h = 8+Math.abs(Math.sin(j*.31+i*.66))*90*(.5+.5*Math.cos(j*.12+i));
+  return `M${j*4+2} ${(126-h).toFixed(2)}v${(2*h).toFixed(2)}`;
+}).join(""));
+
 // The tilted planes are time slices of one vertical video.
 function Frames({ stage }: {stage?: number}) {
   return <g>
@@ -12,10 +18,7 @@ function Frames({ stage }: {stage?: number}) {
       return <g className="plane" key={i} transform={`translate(${x} ${195-i*15-(active?28:0)}) skewY(19)`}>
         <rect width="141" height="252" fill={active ? "#fff" : "#0b1487"} stroke="#a8beff" strokeWidth="1.5"/>
         <path fill={active?"#c8d8ff":"#3757ff"} d="M0 0h141v252z"/>
-        {range(35).map(j => {
-          const h = 8+Math.abs(Math.sin(j*.31+i*.66))*90*(.5+.5*Math.cos(j*.12+i));
-          return <path key={j} d={`M${j*4+2} ${126-h}v${h*2}`} stroke={active ? "#233feb" : "#eff3ff"} strokeWidth="1.9"/>;
-        })}
+        <path d={waveforms[i]} stroke={active ? "#233feb" : "#eff3ff"} strokeWidth="1.9"/>
         <path d="M10 26V10h16m89 0h16v16M10 226v16h16m89 0h16v-16" fill="none" stroke={active?"#233feb":"white"} strokeWidth="1.8"/>
       </g>;
     })}
@@ -56,9 +59,9 @@ function Ledger({stage}: {stage?: number}) {
 
 const illustrations = { pipeline: Frames, network: Floors, ledger: Ledger };
 
-export function Plate({ visual="fold", stage }: {visual?: Diagram; stage?: number}) {
+export function Plate({ visual="aperture", stage }: {visual?: Diagram; stage?: number}) {
   if (visual==="playback") return <Playback stage={stage}/>;
-  if (visual==="fold") return <div className="plate fold"><img src="/art/fold-720.webp" width="720" height="720" alt="" loading="lazy"/></div>;
+  if (visual==="aperture") return <div className="plate aperture"><img src="/art/aperture.webp" width="790" height="790" alt="" loading="lazy"/></div>;
   const Illustration = illustrations[visual];
   return <div className={"plate "+visual} aria-hidden="true">
     <svg viewBox="0 0 760 520" fill="none"><Illustration stage={stage}/></svg>

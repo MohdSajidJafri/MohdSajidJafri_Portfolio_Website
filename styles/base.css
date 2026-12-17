@@ -17,6 +17,7 @@
   --space: clamp(5rem, 9vw, 10rem);
   --gap: clamp(1.4rem, 3vw, 3.5rem);
   --bar: clamp(4.75rem, 6.5vw, 6.75rem);
+  --mast-height: calc(var(--bar) + env(safe-area-inset-top, 0px));
   --columns: repeat(12, minmax(0, 1fr));
   --round: 100vw;
   --fast: 180ms;
@@ -25,7 +26,7 @@
   --nav: 10;
 }
 * { box-sizing: border-box }
-html { scroll-padding-top: calc(var(--bar) + .8rem); scrollbar-color: #898c96 var(--paper); }
+html { scroll-padding-top: calc(var(--mast-height) + .8rem); scrollbar-color: #898c96 var(--paper); }
 body,h1,h2,h3,h4,p,figure,ol,ul,dl,dd { margin: 0 }
 body {
   background: var(--paper); color: var(--ink); font: 450 var(--body)/1.53 var(--font);
@@ -36,6 +37,10 @@ h2 { font-size: var(--title) }
 h3 { font-size: var(--lead) }
 p { text-wrap: pretty }
 img,svg,canvas { display: block; max-width: 100% }
+.portfolio { overflow-x: clip }
+@supports not (overflow: clip) {
+  .optics-track { overflow: hidden }
+}
 img { height: auto }
 [hidden] { display: none !important }
 a { color: inherit; text-decoration: none }
@@ -46,6 +51,7 @@ button:active, .talk:active, .explore:active span { scale: .96 }
 ::selection { background: #c3ceff; color: #0d1541 }
 .wrap { width: min(var(--wrap), 100% - max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right)) * 2); margin-inline: auto }
 .grid { display: grid; grid-template-columns: var(--columns); column-gap: var(--gap) }
+.grid > *, .ink-link { min-width: 0; overflow-wrap: anywhere }
 .skip { position: fixed; top: 1rem; left: var(--gutter); background: var(--ink); color: white; padding: 1rem; z-index: 20; transform: translateY(-160%) }
 .skip:focus { transform: none }
 .message { padding-block: var(--space) }
@@ -74,7 +80,7 @@ a:hover .left { translate: -.18em }
 a:hover .down { translate: 0 .14em }
 a:hover .up { translate: 0 -.14em }
 .mast { position: sticky; top: 0; background: var(--paper); z-index: var(--nav); padding-top: env(safe-area-inset-top) }
-.mast nav { height: var(--bar); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-size: clamp(.95rem, 1.1vw, 1.15rem); font-weight: 550 }
+.mast nav { min-height: var(--bar); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; font-size: clamp(.95rem, 1.1vw, 1.15rem); font-weight: 550 }
 .brand { justify-self: start; display: flex; align-items: center; min-height: 44px }
 .mark { width: clamp(4.3rem, 5.7vw, 6rem) }
 .links { display: flex; gap: clamp(1.5rem, 3.3vw, 4rem); align-items: center }
@@ -83,23 +89,28 @@ a:hover .up { translate: 0 -.14em }
 .links a:is(:hover,[aria-current])::after { scale: 1 }
 .talk { background: var(--ink); color: white; padding: .74em 1.28em; gap: .8em; border-radius: var(--round); justify-self: end; transition: background var(--fast) }
 .talk:is(:hover,[aria-current]) { background: var(--accent) }
-@media (max-width: 760px) {
-  :root { --bar: 6.6rem; --gap: 1.25rem }
-  .mast nav { grid-template-columns: 1fr auto; grid-template-rows: 3.8rem 1fr }
-  .links { grid-column: 1/-1; grid-row: 2; gap: .6rem; font-size: clamp(.85rem,3.65vw,1rem); justify-content: space-between; border-block: 1px solid var(--line) }
-  .links a { min-height: 42px }
+@media (max-width: 800px) {
+  :root { --bar: calc(3.8rem + 46px); --gap: 1.25rem }
+  .mast nav { grid-template-columns: 1fr auto; grid-template-rows: minmax(3.8rem,auto) auto }
+  .links { grid-column: 1/-1; grid-row: 2; gap: 0 .4rem; font-size: clamp(.86rem,3.65vw,1rem); justify-content: space-between; border-block: 1px solid var(--line); flex-wrap: wrap }
+  .links a { min-width: 44px; justify-content: center }
   .cv { gap: 0 }
   .talk { padding: .55em 1em; font-size: .9rem }
   .mark { width: 3.9rem }
 }
-@media (max-height: 520px) {
+@media (max-width: 540px) {
+  :root { --space: clamp(3.8rem, 16vw, 5rem); --title: clamp(2.4rem, 11.5vw, 3.6rem) }
+}
+@media (max-height: 539px) {
   .mast { position: static }
   html { scroll-padding-top: 1rem }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth }
   @view-transition { navigation: auto }
   ::view-transition-group(*) { animation-duration: 420ms; animation-timing-function: var(--ease) }
+}
+@media (pointer: coarse), (prefers-reduced-data: reduce) {
+  @view-transition { navigation: none }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }

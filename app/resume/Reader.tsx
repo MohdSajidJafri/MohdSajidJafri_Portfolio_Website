@@ -22,6 +22,10 @@ export default function Reader({ file }: { file: string }) {
     if (!node) return;
     const resize = () => setWidth(node.clientWidth);
     resize();
+    if (!window.ResizeObserver) {
+      window.addEventListener("resize",resize);
+      return () => window.removeEventListener("resize",resize);
+    }
     const observer = new ResizeObserver(resize);
     observer.observe(node);
     return () => observer.disconnect();
@@ -39,7 +43,7 @@ export default function Reader({ file }: { file: string }) {
         onClick={() => setZoom(z => Math.min(250, z + 25))}>+</button>
       <button type="button" disabled={zoom === 100} onClick={() => setZoom(100)}>Fit width</button>
     </div>
-    <div className="resume-frame" ref={frame} role="region" aria-label="Resume pages"
+    <div className="resume-frame" ref={frame} role="region" aria-label={zoom > 100 ? "Resume pages, scroll horizontally to pan" : "Resume pages"}
       tabIndex={zoom > 100 ? 0 : undefined}>
       <Document file={file} loading={<p role="status">Opening resume…</p>}
         externalLinkTarget="_blank" externalLinkRel="noopener noreferrer"
