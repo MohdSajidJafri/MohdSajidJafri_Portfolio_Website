@@ -162,6 +162,47 @@
     .work-scene .meta::after { display: none }
   }
 
+  /* AMU. Row offsets are fractions of one connector height. Each fan
+     starts at the displaced row above it and stretches to the one below.
+     The figure itself and the metric controls never move. */
+  .method {
+    --depth: .56;
+    --corpus-y: calc(1.14 * var(--depth) * (1 - var(--source,1)));
+    --input-y: calc(.76 * var(--depth) * (1 - var(--split,1)));
+    --features-y: calc(.38 * var(--depth) * (1 - var(--encode,1)));
+    --classifier-y: calc(.08 * var(--depth) * (1 - var(--merge,1)));
+  }
+  main[data-quality="enhanced"] .method { --depth: 1 }
+  .method figcaption { transform: translateY(calc(var(--channel) * var(--corpus-y))) }
+  .method .corpus {
+    transform-origin: center bottom;
+    transform: scale(calc(1 - .22 * var(--depth) * (1 - var(--source,1))));
+  }
+  .method .top-sheet { transform: translateY(calc(14px * (1 - var(--source,1)))) }
+  .method .back-sheet { transform: translateY(calc(-14px * (1 - var(--source,1)))) }
+  .method .input-pair strong { transform: translateY(calc(var(--channel) * var(--input-y))) }
+  .method .input-pair ul { transform: translateY(calc(var(--channel) * var(--features-y))) }
+  .method .classifier {
+    transform: translateY(calc(var(--channel) * var(--classifier-y)))
+      scale(calc(1 - .12 * var(--depth) * (1 - var(--merge,1))));
+  }
+  .method .split { --from: var(--corpus-y); --to: var(--input-y); --draw: var(--split,1) }
+  .method .encode { --from: var(--input-y); --to: var(--features-y); --draw: var(--encode,1) }
+  .method .merge { --from: var(--features-y); --to: var(--classifier-y); --draw: var(--merge,1) }
+  .method .strands {
+    transform: translateY(calc(var(--from) * var(--channel))) scaleY(calc(1 + var(--to) - var(--from)));
+  }
+  .method .trace {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: calc(1 - var(--draw));
+  }
+  main[data-quality="enhanced"] .method .signal-tip {
+    display: block; stroke: white; stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: .001 1.01;
+    stroke-dashoffset: calc(-1 * var(--draw));
+    opacity: min(1, 8 * var(--draw), 8 * (1 - var(--draw)));
+  }
+
   /* The blue leading edges of the project reveals return in the clear
      space below the skills list, then flatten into the contact field. */
   #contact { position: relative; --resolve: 1 }

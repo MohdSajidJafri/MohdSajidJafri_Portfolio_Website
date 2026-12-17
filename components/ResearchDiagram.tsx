@@ -1,39 +1,54 @@
 import type { Comparison } from "@/content/profile";
 
-// A branch occupies the same fraction of the drawing as its HTML label.
-// Each strand has its own endpoints, so the fan keeps its width at any size.
-function Branches({ paths }: { paths: [number, number][] }) {
-  return <svg className="strands" aria-hidden="true" viewBox="0 0 400 52" preserveAspectRatio="none">
-    {paths.map(([from, to], index) => <g key={index}>
-      {[-2, -1, 0, 1, 2].map(strand => {
-        const x = from + strand * 4;
-        const endX = to + strand * 4;
-        return <path key={strand} d={`M${x} 0 C${x} 26 ${endX} 26 ${endX} 52`}
-          vectorEffect="non-scaling-stroke" opacity={1 - Math.abs(strand) * .28}/>;
-      })}
+function Corpus() {
+  return <svg className="corpus" viewBox="0 0 144 102" width="144" height="102"
+    aria-hidden="true" fill="none" strokeLinejoin="round">
+    {[2,1,0].map(level => <g key={level} transform={`translate(0 ${level*19})`}>
+      <g className={["top-sheet","mid-sheet","back-sheet"][level]}>
+        <path d="M8 28 72 3l64 25v5L72 59 8 33Z" fill="#172db5" stroke="#7990ff"/>
+        <path d="M8 28 72 3l64 25-64 26Z" fill="currentColor" stroke="#adbeff"/>
+        <path d="M72 54v5" stroke="#adbeff"/>
+        {level === 0 && <path d="m50 30 17-11 7 3-17 11Zm10 4 17-11 7 3-17 11Zm10 4 17-11 7 3-17 11Z" fill="#f6f6f3"/>}
+      </g>
     </g>)}
+  </svg>;
+}
+
+// Fractions of each row, projected into a shared 400-unit grid. Keep a
+// permanent hairline under each moving trace so every route stays legible.
+function Branches({ stage, paths }: {
+  stage: "split" | "encode" | "merge";
+  paths: [number, number][];
+}) {
+  return <svg className={"strands "+stage} aria-hidden="true" viewBox="0 0 400 52" preserveAspectRatio="none">
+    {paths.map(([from, to]) => {
+      const curve = (dx: number) => `M${from+dx} 0 C${from+dx} 30 ${to+dx} 22 ${to+dx} 52`;
+      return <g key={from}>
+        <path className="thread" d={[-6,-3,0,3,6].map(curve).join("")} vectorEffect="non-scaling-stroke"/>
+        <path className="trace" d={curve(0)} pathLength="1" vectorEffect="non-scaling-stroke"/>
+        <path className="signal-tip" d={curve(0)} pathLength="1" vectorEffect="non-scaling-stroke"/>
+      </g>;
+    })}
   </svg>;
 }
 
 export function ResearchDiagram({ method, id }: { method: Comparison; id: string }) {
   return <figure className="method" aria-label="Spam classification experiment">
     <figcaption>
-      <svg width="29" height="26" viewBox="0 0 29 26" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-        <path d="m2 8 12.5-6L27 8l-12.5 6zM2 13l12.5 6L27 13M2 18l12.5 6L27 18"/>
-      </svg>
+      <Corpus/>
       {method.corpus}
     </figcaption>
-    <Branches paths={[[190,100],[210,300]]}/>
+    <Branches stage="split" paths={[[190,100],[210,300]]}/>
     <div className="input-pair">
       {method.inputs.map(input => <div key={input}>
         <strong>{input}</strong>
-        <Branches paths={[[182,100],[218,300]]}/>
+        <Branches stage="encode" paths={[[182,100],[218,300]]}/>
         <ul role="list" aria-label={input + " representations"}>
           {method.representations.map(label => <li key={label}>{label}</li>)}
         </ul>
       </div>)}
     </div>
-    <Branches paths={[[50,146],[150,182],[250,218],[350,254]]}/>
+    <Branches stage="merge" paths={[[50,146],[150,182],[250,218],[350,254]]}/>
     <div className="classifier">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
         <path d="m2 24 22-22" stroke="currentColor" strokeWidth="1.6"/>

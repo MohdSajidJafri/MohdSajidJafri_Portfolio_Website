@@ -2,18 +2,26 @@ import Image from "next/image";
 import { ResumeLinks } from "./ResumeLinks";
 import { ResearchDiagram } from "./ResearchDiagram";
 import { achievements, capabilities, distinctions, education, experience, leadership, profile } from "@/content/profile";
-import { Arrow } from "./Marks";
+import { Arrow, Stripes } from "./Marks";
 import "@/styles/background.css";
 
 export function Experience() {
   return <section id="experience" className="research" aria-labelledby="research-title">
     <div className="wrap">
       <h2 id="research-title">Experience</h2>
-      {experience.map(job => <article className="study" key={job.id} id={job.id}>
-        <header className="grid">
-          <div><h3>{job.role}</h3>{job.field && <p>{job.field}</p>}</div>
-          <div>{job.institution}{job.location && <p>{job.location}</p>}</div>
-          <p>{job.dates}</p>
+      {experience.map(job => <article className="study" key={job.id} id={job.id} aria-labelledby={job.id+"-role"}>
+        <header className="study-head">
+          <div className="study-meta">
+            <p className="employer">
+              <span><Stripes/>{job.institution}</span>
+              {job.location && <span className="location">{job.location}</span>}
+            </p>
+            <p className="tenure">{job.dates}</p>
+          </div>
+          <div className="study-role">
+            <h3 id={job.id+"-role"}>{job.role}</h3>
+            {job.field && <p>{job.field}</p>}
+          </div>
         </header>
         {job.kind === "development" ? (
           <dl className="internship-work grid">
@@ -23,7 +31,7 @@ export function Experience() {
             </div>)}
           </dl>
         ) : <div className="grid notes">
-          <div>
+          <div className="study-copy">
             <h4>{job.question}</h4>
             <p>{job.overview}</p>
             <details>

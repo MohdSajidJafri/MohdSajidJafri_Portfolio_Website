@@ -1,25 +1,34 @@
 .research,.bio { padding-block: var(--space) }
-.research { background: #14171f; color: var(--paper); --line: #464a55; --focus: #f2bd65; --muted: #b9becc }
-.study { margin-top: calc(.56 * var(--space)) }
-.study header { border-block: 1px solid var(--line); padding: 1.6em 0; font-weight: 560; align-items: baseline }
-.study h3 { font-size: 1.12em; letter-spacing: -.02em; line-height: 1.25 }
-.study header div:first-child { grid-column: span 5 }
-.study header div + div { grid-column: span 4 }
-.study header > p { grid-column: span 3; text-align: right }
-.study header p { font-size: var(--small); color: var(--muted); font-weight: 450 }
-.study header div p { margin-top: .38rem }
-.internship-work { padding-top: clamp(1.6rem,3vw,3.25rem) }
-.internship-work > div { grid-column: span 4 }
-.internship-work dt { display: flex; gap: .7rem; align-items: center; font-weight: 580 }
-.internship-work dt::before {
-  content: ""; width: .32rem; height: .95rem; margin-left: .14rem;
-  transform: skewX(-22deg); background: #95aaff;
+.research {
+  background: #14171f; color: var(--paper);
+  --line: #414757; --focus: #f2bd65; --muted: #bbc1ce; --thread: #a7baff;
+  --inset: clamp(1.75rem,3.3vw,3.5rem);
 }
-.internship-work dd { color: var(--muted); font-size: .96em; margin-top: .55em; max-width: 48ch }
-.notes { padding-top: calc(.65 * var(--space)); align-items: center }
-.notes > div { grid-column: 1 / 7 }
-.notes h4 { font-size: clamp(2rem,3.35vw,4rem); line-height: 1.1; max-width: 21ch }
-.notes p { color: var(--muted); margin-top: 1.2em; max-width: 46ch }
+.study { margin-top: calc(.5 * var(--space)); border-top: 1px solid var(--line); padding-top: var(--inset) }
+.study + .study { margin-top: calc(.74 * var(--space)) }
+.study-meta, .employer, .study-role {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .4rem 1.1rem;
+}
+.study-meta { justify-content: space-between }
+.employer span:first-child { display: inline-flex; gap: .62em; align-items: center; font-weight: 590 }
+.employer .stripes { color: var(--thread) }
+.location, .tenure { color: var(--muted); font-size: var(--small) }
+.tenure { font-variant-numeric: tabular-nums }
+.study-role { margin-top: 1rem; column-gap: clamp(1.2rem,2vw,2.25rem) }
+.study h3 { font-size: clamp(2rem,3.5vw,4rem); line-height: 1.06 }
+.study-role p { font-size: .96em; color: var(--muted); text-wrap: balance }
+.internship-work { margin-top: var(--inset) }
+.internship-work > div { grid-column: span 4; position: relative }
+.internship-work > div + div::before {
+  content: ""; position: absolute; inset: .2em auto .2em calc(-.5 * var(--gap)); border-left: 1px solid var(--line);
+}
+.internship-work dt { font-weight: 580; color: var(--thread); letter-spacing: -.025em }
+.internship-work dd { color: var(--muted); font-size: .96em; margin-top: .45em; max-width: 42ch }
+.notes { margin-top: var(--inset); align-items: start }
+.study-copy { grid-column: 1 / 6; padding-top: clamp(2.25rem, 4.5vw, 5rem) }
+.study-copy h4 { font-size: clamp(1.8rem,2.65vw,3rem); line-height: 1.12; letter-spacing: -.035em }
+.study-copy p { color: var(--muted); margin-top: 1.15em; max-width: 46ch }
+.study-copy details { margin-bottom: 0 }
 :where(.study,.record) details { margin-block: 1.35rem; font-size: .94em }
 :where(.study,.record) summary { display: flex; align-items: center; justify-content: space-between; cursor: pointer; list-style: none; padding: 1rem 0; font-weight: 600; border-block: 1px solid var(--line) }
 :where(.study,.record) summary::-webkit-details-marker { display: none }
@@ -28,27 +37,35 @@
 :where(.study,.record) summary:hover { color: var(--accent) }
 .research summary:hover { color: #b3c5ff }
 .method {
-  grid-column: 8 / -1; min-width: 0; text-align: center;
-  font-size: clamp(.93rem,1.14vw,1.18rem); --thread: #98aeff;
+  grid-column: 7 / -1; width: 100%; max-width: 40rem; justify-self: center;
+  min-width: 0; text-align: center; font-size: clamp(.95rem,1.15vw,1.18rem);
+  --channel: clamp(2.15rem,3.2vw,3.4rem);
 }
 .method figcaption, .classifier {
   display: flex; align-items: center; justify-content: center; gap: .65em; font-weight: 580;
 }
-.method figcaption { font-size: 1.24em; letter-spacing: -.03em; padding-bottom: .55em }
-.method figcaption svg { color: var(--thread) }
-.strands { width: 100%; height: clamp(2.25rem,3.55vw,3.8rem); fill: none; stroke: var(--thread); stroke-width: 1.1 }
+.method figcaption { flex-direction: column; gap: .4rem; font-size: 1.25em; letter-spacing: -.03em; padding-bottom: .55em }
+.corpus { width: clamp(6.3rem,8.4vw,9.5rem); height: auto }
+.top-sheet { color: #3555fa }
+.mid-sheet { color: #1f399e }
+.back-sheet { color: #1a2861 }
+.strands { width: 100%; height: var(--channel); fill: none; transform-origin: center top }
+.strands .thread { stroke: #63749e; stroke-width: .85; opacity: .67 }
+.strands .trace { stroke: var(--thread); stroke-width: 1.45 }
+.strands .signal-tip { display: none }
 .input-pair, .input-pair ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
 .input-pair > div { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere }
 .input-pair strong {
-  display: grid; place-items: center; flex: 1; margin-inline: .35rem; padding-block: .5em;
-  font-weight: 550; border-block: 1px solid #536182; background: #1e2639; overflow-wrap: anywhere;
+  display: grid; place-items: center; flex: 1; margin-inline: 3%; padding: .55em .2em;
+  font-weight: 560; border-block: 1px solid #536182; background: #1e2639; overflow-wrap: anywhere;
 }
-.input-pair ul { list-style: none; padding: .6em 0; font-weight: 600; color: #cad6ff }
-.input-pair .strands { height: clamp(1.65rem,2.25vw,2.5rem); stroke-width: .95 }
-.input-pair > div:first-child { border-right: 1px solid var(--line) }
-.classifier { background: var(--accent); color: white; margin-inline: auto; width: fit-content; max-width: 100%; padding: .82em 1.4em }
+.input-pair ul { list-style: none; padding: .55em 0; font-weight: 600; color: #cad6ff }
+.classifier {
+  background: var(--accent); color: white; margin-inline: auto; width: fit-content;
+  min-width: 44%; max-width: 100%; padding: .82em 1.4em; transform-origin: center top;
+}
 .classifier svg { flex: none }
-.metrics { min-width: 0; margin: 1.55rem 0 0; border: none; padding: 0; text-align: center }
+.metrics { min-width: 0; max-width: 32rem; margin: 1.8rem auto 0; border: none; padding: 0; text-align: center }
 .metrics legend { color: var(--muted); padding: 0; margin: auto; font-size: var(--small) }
 .metric-picker { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: .4rem; position: relative }
 .metrics label { display: contents }
@@ -121,23 +138,28 @@
 .skill-list + .ink-link { margin-top: .48rem }
 .toolkit dd a { width: fit-content; display: flex; font-size: .92em; color: var(--deep) }
 @media (max-width: 1000px) {
-  .method { grid-column: 7/-1 }
-  .notes { align-items: start }
+  .study-copy { grid-column: 1 / 7; padding-top: 1.6rem }
+  .study-role { flex-direction: column; gap: .65rem }
   .leadership h3, .highlights dd:first-of-type { text-wrap: balance; line-height: 1.1 }
 }
 @media (min-width: 801px) and (max-width: 1000px) {
   .toolkit h3 { grid-column: span 3 }
   .toolkit dl { grid-column: span 9 }
   .record dt { grid-column: span 3 }
-  .study header > p { text-wrap: balance }
 }
 @media (max-width: 800px) {
   .study .grid,.biography.grid,.leadership.grid,.toolkit.grid,.record dl > div { display: block }
   .leadership > header { margin-bottom: 1.8rem }
-  .study header div + div { margin-block: 1rem }
-  .study header > p { text-align: left }
-  .internship-work > div + div { margin-top: 1.55rem }
-  .method { max-width: 32rem; margin: 2.5rem auto 0 }
+  .study { margin-top: 2.25rem }
+  .study + .study { margin-top: 3.6rem }
+  .study h3 { font-size: clamp(1.85rem,5.65vw,2.75rem); max-width: 21ch }
+  .study-copy { max-width: 36rem; padding-top: 0 }
+  .study-copy h4 { font-size: clamp(1.55rem,4.6vw,2rem); max-width: 24ch }
+  .internship-work > div { display: grid; grid-template-columns: 1fr 3.2fr; gap: 1.25rem }
+  .internship-work > div + div { margin-top: 1.25rem }
+  .internship-work > div + div::before { content: none }
+  .internship-work dd { margin-top: 0; max-width: 52ch }
+  .method { max-width: 32rem; margin: 2.75rem auto 0 }
   .education p, .leadership ul { line-height: 1.5 }
   .biography h2 { margin-bottom: 2rem }
   .biography img { width: 70%; margin-bottom: 1.5rem }
@@ -145,11 +167,17 @@
   .record dl > div { padding-block: 1.4rem }
   .record dd:last-child { max-width: 45ch }
 }
+@media (max-width: 660px) {
+  .study-meta,.employer { flex-direction: column; gap: .28rem }
+  .study-role { margin-top: .95rem }
+  .employer .location,.tenure { padding-left: calc(1.78 * var(--body)) }
+}
 @media (max-width: 540px) {
-  .study header { padding-block: 1.2rem }
-  .study header div + div { margin-block: .75rem .45rem }
-  .study .notes { padding-top: 2rem }
-  .notes h4 { font-size: clamp(1.65rem,7.6vw,2.1rem) }
+  .research { --inset: 1.45rem }
+  .internship-work > div { display: block }
+  .internship-work dd { margin-top: .28rem }
+  .method { --channel: 2rem; margin-top: 2.25rem; font-size: .91rem }
+  .corpus { width: 5.75rem }
   .classifier { padding-inline: .8em }
   .record > h3,.leadership h3,.toolkit h3 { font-size: clamp(1.65rem,7.7vw,2.25rem); line-height: 1.09 }
   .record dl > div { padding-block: 1.15rem }
@@ -160,6 +188,5 @@
   .toolkit dd { margin-top: .85rem }
   .skill-list { gap: .95rem 1.25rem }
   .skill-list + .ink-link { margin-top: .8rem }
-  .method { font-size: .875rem }
-  .input-pair strong { margin-inline: .12rem; letter-spacing: -.035em }
+  .input-pair strong { margin-inline: .2rem; letter-spacing: -.025em }
 }

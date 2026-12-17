@@ -19,14 +19,16 @@ Navigation stays exposed in two rows on small screens. Short landscape layouts r
 ## Scroll choreography
 
 ### Experience
-Keep ExcelR and AMU in the same dark editorial spread. Show development work in three short columns that stack on phones. The AMU diagram splits the corpus into two inputs, repeats both representations under each input and reunites the four paths at the classifier. Thin parallel strokes echo the folded S. Precision and Recall switch the question being explained. No performance values are implied.
+Keep ExcelR and AMU in the same dark editorial spread. Each entry opens with an ultramarine mark, employer, optional location and dates above a larger role title. ExcelR’s three responsibilities use ruled columns on desktop, label-and-description rows on tablets and stacked text on phones.
+
+The AMU comparison follows native scrolling. Three layers open above the corpus count. Raw and preprocessed text each branch into TF-IDF and BERT, creating four paths to the classifier. Each row moves by a fraction of the connector height. The SVGs stretch between those offsets to keep both ends attached. ScrollStory measures the stationary figure alongside the other sections. The metric controls stay in place. Balanced mode reduces depth, and static layouts show the complete diagram. Precision and Recall explain the measures without implying results.
 
 ### Home sequence
 The opening mechanism, film sequence and closing signature share a rhythm of individual parts coming together.
 
 1. **Cover.** The outer shell lifts first. The inner plates follow, then the projected shaft shortens as the near rim grows. Keep the name clear as its two baselines separate. The [six engineering principles](APERTURE.md#the-anatomy-of-an-engineer) use screen-space type, fine blue leaders on wide displays and one caption at a time on smaller screens. Let the assembly recede as a blue rule travels toward the approaching work heading.
 2. **Selected work.** Give each spread a short independent hold when it fits below the masthead. The opening film frames fan out in edit order. Each photograph opens from the edge nearest its text behind two diagonal blue sheets. Remove the mask before the hold and leave room for the full composition to settle. Direction reverses with the grid. Preserve each image’s proportions, caption, shared case-study transition and entire link area. On stacked screens, reveal the image by mid-screen without holding the article.
-3. **Contact.** Keep research and biography quiet. The leading edges return at the boundary of the blue field. The closing stroke splits into 48 drawn curves as the two words of the heading align. Let the original wire drawing stand at the bottom.
+3. **Contact.** After the AMU comparison, let the biography stand still. The leading edges return at the boundary of the blue field. The closing stroke splits into 48 drawn curves as the two words of the heading align. Let the original wire drawing stand at the bottom.
 
 ScrollStory.tsx owns the normalized values. lib/aperture.ts handles the five optical planes, and styles/scroll.css coordinates type, work and contact. Keep the CSS defaults readable, avoid time-delayed changes to scroll values, and preserve the native reading order and reduced-motion layout.
 

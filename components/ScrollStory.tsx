@@ -40,6 +40,9 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
     track, panel:track.querySelector<HTMLElement>(".feature")!,
     height:0, hold:0, rest:0, top:0, state:0,
   }));
+  const diagrams = Array.from(main.querySelectorAll<HTMLElement>(".research .method"), figure => ({
+    figure, start:0, travel:1, progress:-1,
+  }));
   const motion = matchMedia("(prefers-reduced-motion: reduce), (prefers-reduced-data: reduce)");
   const wide = matchMedia("(min-width: 961px) and (pointer: fine)");
   const portrait = matchMedia("(max-width: 600px), (max-width: 960px) and (orientation: portrait)");
@@ -95,6 +98,13 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
       scene.hold = room >= 48 ? Math.max(0,scene.track.offsetHeight - scene.height) : 0;
       scene.rest = bar + Math.max(0,room*.48);
     }
+    // The figure stays in normal flow. Only its inner planes move, so an
+    // expanded setup disclosure can change its position without feedback.
+    for (const diagram of diagrams) {
+      const height = diagram.figure.offsetHeight;
+      diagram.start = top(diagram.figure) - screen + .03*available;
+      diagram.travel = Math.max(1,.76*height,Math.min(.91*available,.49*available + .54*height));
+    }
 
     // All measurements precede any style writes.
     sheet.style.setProperty("--dock", dock+"px");
@@ -135,6 +145,15 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
       set(track,"--release",ease((rest-hold-top+y)/Math.max(1,height*.84)));
       set(track,"--sequence",ease(travel/(approach+hold*.76)));
     }
+    for (const diagram of diagrams) {
+      const p = Math.min(1, Math.max(0,(y-diagram.start)/diagram.travel));
+      if (diagram.progress === p) continue;
+      diagram.progress = p;
+      set(diagram.figure,"--source",ease(p/.36));
+      set(diagram.figure,"--split",ease((p-.12)/.38));
+      set(diagram.figure,"--encode",ease((p-.34)/.36));
+      set(diagram.figure,"--merge",ease((p-.56)/.39));
+    }
     set(contact,"--resolve",ease((y+screen-contactTop)/endDistance));
     dirty=false;
   }
@@ -144,6 +163,12 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
     sheet.style.removeProperty("--dock");
     heading?.style.removeProperty("--gather");
     contact.style.removeProperty("--resolve");
+    for (const diagram of diagrams) {
+      diagram.progress = -1;
+      for (const key of ["--source","--split","--encode","--merge"]) {
+        diagram.figure.style.removeProperty(key);
+      }
+    }
     for (const {track} of scenes) {
       for (const key of ["--rest","--opening","--settling","--release","--sequence"]) {
         track.style.removeProperty(key);
@@ -166,7 +191,7 @@ function connect(main: HTMLElement, hero: HTMLElement, mast: HTMLElement, contac
   }
 
   const observer = window.ResizeObserver ? new ResizeObserver(resize) : null;
-  for (const node of [hero,sheet,rail,mast,...sections.map(s=>s.element),...scenes.flatMap(s=>[s.track,s.panel])]) {
+  for (const node of [hero,sheet,rail,mast,...sections.map(s=>s.element),...scenes.flatMap(s=>[s.track,s.panel]),...diagrams.map(d=>d.figure)]) {
     observer?.observe(node);
   }
   window.addEventListener("scroll",schedule,{passive:true});
